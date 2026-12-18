@@ -1,0 +1,1087 @@
+{
+ "stages": [
+  {
+   "name": "A dense (v1)",
+   "cfg": {
+    "search": "dense"
+   },
+   "recall": 0.875,
+   "precision": 0.6,
+   "mrr": 0.812,
+   "by_type": {
+    "exact_code": 0.9,
+    "paraphrase": 0.909,
+    "multi_source": 0.667,
+    "version_conflict": 1.0
+   },
+   "cutoff": 0.731,
+   "unnecessary": 2,
+   "missed": 2,
+   "cost": 8
+  },
+  {
+   "name": "B BM25 only",
+   "cfg": {
+    "search": "bm25"
+   },
+   "recall": 0.906,
+   "precision": 0.638,
+   "mrr": 0.87,
+   "by_type": {
+    "exact_code": 1.0,
+    "paraphrase": 1.0,
+    "multi_source": 0.667,
+    "version_conflict": 0.8
+   },
+   "cutoff": 23.219,
+   "unnecessary": 13,
+   "missed": 1,
+   "cost": 16
+  },
+  {
+   "name": "C hybrid RRF",
+   "cfg": {
+    "search": "hybrid"
+   },
+   "recall": 0.906,
+   "precision": 0.625,
+   "mrr": 0.901,
+   "by_type": {
+    "exact_code": 0.95,
+    "paraphrase": 1.0,
+    "multi_source": 0.667,
+    "version_conflict": 0.9
+   },
+   "cutoff": 0.731,
+   "unnecessary": 3,
+   "missed": 1,
+   "cost": 6
+  },
+  {
+   "name": "D hybrid + MiniLM rerank",
+   "cfg": {
+    "search": "hybrid",
+    "rerank": "minilm"
+   },
+   "recall": 0.875,
+   "precision": 0.719,
+   "mrr": 0.871,
+   "by_type": {
+    "exact_code": 1.0,
+    "paraphrase": 0.909,
+    "multi_source": 0.667,
+    "version_conflict": 0.8
+   },
+   "cutoff": 3.298,
+   "unnecessary": 5,
+   "missed": 1,
+   "cost": 8
+  },
+  {
+   "name": "E hybrid + rerank + metadata (chosen: p=4 v=2 s=0)",
+   "cfg": {
+    "search": "hybrid",
+    "rerank": "minilm",
+    "metadata": "product_version",
+    "meta_product_penalty": 4,
+    "meta_version_penalty": 2,
+    "meta_stale_penalty": 0
+   },
+   "recall": 0.891,
+   "precision": 0.744,
+   "mrr": 0.871,
+   "by_type": {
+    "exact_code": 1.0,
+    "paraphrase": 0.909,
+    "multi_source": 0.667,
+    "version_conflict": 0.9
+   },
+   "cutoff": 3.298,
+   "unnecessary": 5,
+   "missed": 1,
+   "cost": 8
+  }
+ ],
+ "embeddings": [
+  {
+   "name": "dense bge-small",
+   "cfg": {
+    "search": "dense",
+    "embed_model": "bge-small"
+   },
+   "recall": 0.875,
+   "precision": 0.6,
+   "mrr": 0.812,
+   "by_type": {
+    "exact_code": 0.9,
+    "paraphrase": 0.909,
+    "multi_source": 0.667,
+    "version_conflict": 1.0
+   },
+   "cutoff": 0.731,
+   "unnecessary": 2,
+   "missed": 2,
+   "cost": 8
+  },
+  {
+   "name": "hybrid+rerank+meta bge-small",
+   "cfg": {
+    "search": "hybrid",
+    "rerank": "minilm",
+    "metadata": "product_version",
+    "meta_product_penalty": 4,
+    "meta_version_penalty": 2,
+    "meta_stale_penalty": 0,
+    "embed_model": "bge-small"
+   },
+   "recall": 0.891,
+   "precision": 0.744,
+   "mrr": 0.871,
+   "by_type": {
+    "exact_code": 1.0,
+    "paraphrase": 0.909,
+    "multi_source": 0.667,
+    "version_conflict": 0.9
+   },
+   "cutoff": 3.298,
+   "unnecessary": 5,
+   "missed": 1,
+   "cost": 8
+  },
+  {
+   "name": "dense e5-small",
+   "cfg": {
+    "search": "dense",
+    "embed_model": "e5-small"
+   },
+   "recall": 0.906,
+   "precision": 0.644,
+   "mrr": 0.86,
+   "by_type": {
+    "exact_code": 0.9,
+    "paraphrase": 1.0,
+    "multi_source": 0.667,
+    "version_conflict": 1.0
+   },
+   "cutoff": 0.863,
+   "unnecessary": 4,
+   "missed": 2,
+   "cost": 10
+  },
+  {
+   "name": "hybrid+rerank+meta e5-small",
+   "cfg": {
+    "search": "hybrid",
+    "rerank": "minilm",
+    "metadata": "product_version",
+    "meta_product_penalty": 4,
+    "meta_version_penalty": 2,
+    "meta_stale_penalty": 0,
+    "embed_model": "e5-small"
+   },
+   "recall": 0.891,
+   "precision": 0.731,
+   "mrr": 0.87,
+   "by_type": {
+    "exact_code": 1.0,
+    "paraphrase": 0.909,
+    "multi_source": 0.667,
+    "version_conflict": 0.9
+   },
+   "cutoff": 3.298,
+   "unnecessary": 5,
+   "missed": 1,
+   "cost": 8
+  },
+  {
+   "name": "dense bge-base",
+   "cfg": {
+    "search": "dense",
+    "embed_model": "bge-base"
+   },
+   "recall": 0.875,
+   "precision": 0.688,
+   "mrr": 0.858,
+   "by_type": {
+    "exact_code": 0.95,
+    "paraphrase": 1.0,
+    "multi_source": 0.583,
+    "version_conflict": 0.8
+   },
+   "cutoff": 0.69,
+   "unnecessary": 5,
+   "missed": 1,
+   "cost": 8
+  },
+  {
+   "name": "hybrid+rerank+meta bge-base",
+   "cfg": {
+    "search": "hybrid",
+    "rerank": "minilm",
+    "metadata": "product_version",
+    "meta_product_penalty": 4,
+    "meta_version_penalty": 2,
+    "meta_stale_penalty": 0,
+    "embed_model": "bge-base"
+   },
+   "recall": 0.891,
+   "precision": 0.744,
+   "mrr": 0.871,
+   "by_type": {
+    "exact_code": 1.0,
+    "paraphrase": 0.909,
+    "multi_source": 0.667,
+    "version_conflict": 0.9
+   },
+   "cutoff": 3.298,
+   "unnecessary": 5,
+   "missed": 1,
+   "cost": 8
+  }
+ ],
+ "rerankers": [
+  {
+   "name": "reranker minilm",
+   "cfg": {
+    "search": "hybrid",
+    "rerank": "minilm",
+    "metadata": "product_version",
+    "meta_product_penalty": 4,
+    "meta_version_penalty": 2,
+    "meta_stale_penalty": 0
+   },
+   "recall": 0.891,
+   "precision": 0.744,
+   "mrr": 0.871,
+   "by_type": {
+    "exact_code": 1.0,
+    "paraphrase": 0.909,
+    "multi_source": 0.667,
+    "version_conflict": 0.9
+   },
+   "cutoff": 3.298,
+   "unnecessary": 5,
+   "missed": 1,
+   "cost": 8
+  },
+  {
+   "name": "reranker bge-reranker",
+   "cfg": {
+    "search": "hybrid",
+    "rerank": "bge-reranker",
+    "metadata": "product_version",
+    "meta_product_penalty": 4,
+    "meta_version_penalty": 2,
+    "meta_stale_penalty": 0
+   },
+   "recall": 0.922,
+   "precision": 0.719,
+   "mrr": 0.901,
+   "by_type": {
+    "exact_code": 1.0,
+    "paraphrase": 0.909,
+    "multi_source": 0.75,
+    "version_conflict": 1.0
+   },
+   "cutoff": 0.983,
+   "unnecessary": 8,
+   "missed": 1,
+   "cost": 11
+  }
+ ],
+ "sweeps": {
+  "candidates": [
+   {
+    "name": "candidates=10",
+    "cfg": {
+     "search": "hybrid",
+     "rerank": "minilm",
+     "metadata": "product_version",
+     "meta_product_penalty": 4,
+     "meta_version_penalty": 2,
+     "meta_stale_penalty": 0,
+     "candidates": 10
+    },
+    "recall": 0.891,
+    "precision": 0.719,
+    "mrr": 0.871,
+    "by_type": {
+     "exact_code": 1.0,
+     "paraphrase": 0.909,
+     "multi_source": 0.667,
+     "version_conflict": 0.9
+    },
+    "cutoff": 3.298,
+    "unnecessary": 5,
+    "missed": 1,
+    "cost": 8
+   },
+   {
+    "name": "candidates=20",
+    "cfg": {
+     "search": "hybrid",
+     "rerank": "minilm",
+     "metadata": "product_version",
+     "meta_product_penalty": 4,
+     "meta_version_penalty": 2,
+     "meta_stale_penalty": 0,
+     "candidates": 20
+    },
+    "recall": 0.891,
+    "precision": 0.731,
+    "mrr": 0.871,
+    "by_type": {
+     "exact_code": 1.0,
+     "paraphrase": 0.909,
+     "multi_source": 0.667,
+     "version_conflict": 0.9
+    },
+    "cutoff": 3.298,
+    "unnecessary": 5,
+    "missed": 1,
+    "cost": 8
+   },
+   {
+    "name": "candidates=30",
+    "cfg": {
+     "search": "hybrid",
+     "rerank": "minilm",
+     "metadata": "product_version",
+     "meta_product_penalty": 4,
+     "meta_version_penalty": 2,
+     "meta_stale_penalty": 0,
+     "candidates": 30
+    },
+    "recall": 0.891,
+    "precision": 0.744,
+    "mrr": 0.871,
+    "by_type": {
+     "exact_code": 1.0,
+     "paraphrase": 0.909,
+     "multi_source": 0.667,
+     "version_conflict": 0.9
+    },
+    "cutoff": 3.298,
+    "unnecessary": 5,
+    "missed": 1,
+    "cost": 8
+   },
+   {
+    "name": "candidates=50",
+    "cfg": {
+     "search": "hybrid",
+     "rerank": "minilm",
+     "metadata": "product_version",
+     "meta_product_penalty": 4,
+     "meta_version_penalty": 2,
+     "meta_stale_penalty": 0,
+     "candidates": 50
+    },
+    "recall": 0.891,
+    "precision": 0.731,
+    "mrr": 0.87,
+    "by_type": {
+     "exact_code": 1.0,
+     "paraphrase": 0.909,
+     "multi_source": 0.667,
+     "version_conflict": 0.9
+    },
+    "cutoff": 3.298,
+    "unnecessary": 5,
+    "missed": 1,
+    "cost": 8
+   }
+  ],
+  "rerank_n": [
+   {
+    "name": "rerank_n=10",
+    "cfg": {
+     "search": "hybrid",
+     "rerank": "minilm",
+     "metadata": "product_version",
+     "meta_product_penalty": 4,
+     "meta_version_penalty": 2,
+     "meta_stale_penalty": 0,
+     "rerank_n": 10
+    },
+    "recall": 0.906,
+    "precision": 0.7,
+    "mrr": 0.872,
+    "by_type": {
+     "exact_code": 1.0,
+     "paraphrase": 0.909,
+     "multi_source": 0.667,
+     "version_conflict": 1.0
+    },
+    "cutoff": 3.298,
+    "unnecessary": 5,
+    "missed": 1,
+    "cost": 8
+   },
+   {
+    "name": "rerank_n=20",
+    "cfg": {
+     "search": "hybrid",
+     "rerank": "minilm",
+     "metadata": "product_version",
+     "meta_product_penalty": 4,
+     "meta_version_penalty": 2,
+     "meta_stale_penalty": 0,
+     "rerank_n": 20
+    },
+    "recall": 0.891,
+    "precision": 0.744,
+    "mrr": 0.871,
+    "by_type": {
+     "exact_code": 1.0,
+     "paraphrase": 0.909,
+     "multi_source": 0.667,
+     "version_conflict": 0.9
+    },
+    "cutoff": 3.298,
+    "unnecessary": 5,
+    "missed": 1,
+    "cost": 8
+   },
+   {
+    "name": "rerank_n=30",
+    "cfg": {
+     "search": "hybrid",
+     "rerank": "minilm",
+     "metadata": "product_version",
+     "meta_product_penalty": 4,
+     "meta_version_penalty": 2,
+     "meta_stale_penalty": 0,
+     "rerank_n": 30
+    },
+    "recall": 0.875,
+    "precision": 0.738,
+    "mrr": 0.871,
+    "by_type": {
+     "exact_code": 0.95,
+     "paraphrase": 0.909,
+     "multi_source": 0.667,
+     "version_conflict": 0.9
+    },
+    "cutoff": 3.298,
+    "unnecessary": 5,
+    "missed": 1,
+    "cost": 8
+   }
+  ],
+  "top_k": [
+   {
+    "name": "top_k=3",
+    "cfg": {
+     "search": "hybrid",
+     "rerank": "minilm",
+     "metadata": "product_version",
+     "meta_product_penalty": 4,
+     "meta_version_penalty": 2,
+     "meta_stale_penalty": 0,
+     "top_k": 3
+    },
+    "recall": 0.844,
+    "precision": 0.812,
+    "mrr": 0.871,
+    "by_type": {
+     "exact_code": 0.95,
+     "paraphrase": 0.909,
+     "multi_source": 0.667,
+     "version_conflict": 0.7
+    },
+    "cutoff": 3.298,
+    "unnecessary": 5,
+    "missed": 1,
+    "cost": 8
+   },
+   {
+    "name": "top_k=5",
+    "cfg": {
+     "search": "hybrid",
+     "rerank": "minilm",
+     "metadata": "product_version",
+     "meta_product_penalty": 4,
+     "meta_version_penalty": 2,
+     "meta_stale_penalty": 0,
+     "top_k": 5
+    },
+    "recall": 0.891,
+    "precision": 0.744,
+    "mrr": 0.871,
+    "by_type": {
+     "exact_code": 1.0,
+     "paraphrase": 0.909,
+     "multi_source": 0.667,
+     "version_conflict": 0.9
+    },
+    "cutoff": 3.298,
+    "unnecessary": 5,
+    "missed": 1,
+    "cost": 8
+   },
+   {
+    "name": "top_k=8",
+    "cfg": {
+     "search": "hybrid",
+     "rerank": "minilm",
+     "metadata": "product_version",
+     "meta_product_penalty": 4,
+     "meta_version_penalty": 2,
+     "meta_stale_penalty": 0,
+     "top_k": 8
+    },
+    "recall": 0.938,
+    "precision": 0.59,
+    "mrr": 0.871,
+    "by_type": {
+     "exact_code": 1.0,
+     "paraphrase": 1.0,
+     "multi_source": 0.667,
+     "version_conflict": 1.0
+    },
+    "cutoff": 3.298,
+    "unnecessary": 5,
+    "missed": 1,
+    "cost": 8
+   }
+  ],
+  "rrf_k": [
+   {
+    "name": "rrf_k=20",
+    "cfg": {
+     "search": "hybrid",
+     "rerank": "minilm",
+     "metadata": "product_version",
+     "meta_product_penalty": 4,
+     "meta_version_penalty": 2,
+     "meta_stale_penalty": 0,
+     "rrf_k": 20
+    },
+    "recall": 0.891,
+    "precision": 0.744,
+    "mrr": 0.871,
+    "by_type": {
+     "exact_code": 1.0,
+     "paraphrase": 0.909,
+     "multi_source": 0.667,
+     "version_conflict": 0.9
+    },
+    "cutoff": 3.298,
+    "unnecessary": 5,
+    "missed": 1,
+    "cost": 8
+   },
+   {
+    "name": "rrf_k=60",
+    "cfg": {
+     "search": "hybrid",
+     "rerank": "minilm",
+     "metadata": "product_version",
+     "meta_product_penalty": 4,
+     "meta_version_penalty": 2,
+     "meta_stale_penalty": 0,
+     "rrf_k": 60
+    },
+    "recall": 0.891,
+    "precision": 0.744,
+    "mrr": 0.871,
+    "by_type": {
+     "exact_code": 1.0,
+     "paraphrase": 0.909,
+     "multi_source": 0.667,
+     "version_conflict": 0.9
+    },
+    "cutoff": 3.298,
+    "unnecessary": 5,
+    "missed": 1,
+    "cost": 8
+   },
+   {
+    "name": "rrf_k=100",
+    "cfg": {
+     "search": "hybrid",
+     "rerank": "minilm",
+     "metadata": "product_version",
+     "meta_product_penalty": 4,
+     "meta_version_penalty": 2,
+     "meta_stale_penalty": 0,
+     "rrf_k": 100
+    },
+    "recall": 0.891,
+    "precision": 0.744,
+    "mrr": 0.871,
+    "by_type": {
+     "exact_code": 1.0,
+     "paraphrase": 0.909,
+     "multi_source": 0.667,
+     "version_conflict": 0.9
+    },
+    "cutoff": 3.298,
+    "unnecessary": 5,
+    "missed": 1,
+    "cost": 8
+   }
+  ]
+ },
+ "latency_ms": {
+  "dense": {
+   "p50": 32,
+   "p95": 39
+  },
+  "bm25": {
+   "p50": 2,
+   "p95": 3
+  },
+  "hybrid": {
+   "p50": 33,
+   "p95": 46
+  },
+  "hybrid+minilm": {
+   "p50": 655,
+   "p95": 866
+  },
+  "hybrid+bge-reranker": {
+   "p50": 4469,
+   "p95": 5523
+  },
+  "v2 chosen": {
+   "p50": 691,
+   "p95": 887
+  }
+ },
+ "meta_grid": [
+  {
+   "name": "E meta p=0 v=0 s=0",
+   "cfg": {
+    "search": "hybrid",
+    "rerank": "minilm",
+    "metadata": "product_version",
+    "meta_product_penalty": 0,
+    "meta_version_penalty": 0,
+    "meta_stale_penalty": 0
+   },
+   "recall": 0.875,
+   "precision": 0.719,
+   "mrr": 0.871,
+   "by_type": {
+    "exact_code": 1.0,
+    "paraphrase": 0.909,
+    "multi_source": 0.667,
+    "version_conflict": 0.8
+   },
+   "cutoff": 3.298,
+   "unnecessary": 5,
+   "missed": 1,
+   "cost": 8
+  },
+  {
+   "name": "E meta p=0 v=0 s=2",
+   "cfg": {
+    "search": "hybrid",
+    "rerank": "minilm",
+    "metadata": "product_version",
+    "meta_product_penalty": 0,
+    "meta_version_penalty": 0,
+    "meta_stale_penalty": 2
+   },
+   "recall": 0.875,
+   "precision": 0.719,
+   "mrr": 0.871,
+   "by_type": {
+    "exact_code": 1.0,
+    "paraphrase": 0.909,
+    "multi_source": 0.667,
+    "version_conflict": 0.8
+   },
+   "cutoff": 3.298,
+   "unnecessary": 5,
+   "missed": 1,
+   "cost": 8
+  },
+  {
+   "name": "E meta p=0 v=2 s=0",
+   "cfg": {
+    "search": "hybrid",
+    "rerank": "minilm",
+    "metadata": "product_version",
+    "meta_product_penalty": 0,
+    "meta_version_penalty": 2,
+    "meta_stale_penalty": 0
+   },
+   "recall": 0.891,
+   "precision": 0.738,
+   "mrr": 0.871,
+   "by_type": {
+    "exact_code": 1.0,
+    "paraphrase": 0.909,
+    "multi_source": 0.667,
+    "version_conflict": 0.9
+   },
+   "cutoff": 3.298,
+   "unnecessary": 5,
+   "missed": 1,
+   "cost": 8
+  },
+  {
+   "name": "E meta p=0 v=2 s=2",
+   "cfg": {
+    "search": "hybrid",
+    "rerank": "minilm",
+    "metadata": "product_version",
+    "meta_product_penalty": 0,
+    "meta_version_penalty": 2,
+    "meta_stale_penalty": 2
+   },
+   "recall": 0.891,
+   "precision": 0.738,
+   "mrr": 0.871,
+   "by_type": {
+    "exact_code": 1.0,
+    "paraphrase": 0.909,
+    "multi_source": 0.667,
+    "version_conflict": 0.9
+   },
+   "cutoff": 3.298,
+   "unnecessary": 5,
+   "missed": 1,
+   "cost": 8
+  },
+  {
+   "name": "E meta p=0 v=4 s=0",
+   "cfg": {
+    "search": "hybrid",
+    "rerank": "minilm",
+    "metadata": "product_version",
+    "meta_product_penalty": 0,
+    "meta_version_penalty": 4,
+    "meta_stale_penalty": 0
+   },
+   "recall": 0.891,
+   "precision": 0.725,
+   "mrr": 0.871,
+   "by_type": {
+    "exact_code": 1.0,
+    "paraphrase": 0.909,
+    "multi_source": 0.667,
+    "version_conflict": 0.9
+   },
+   "cutoff": 3.298,
+   "unnecessary": 5,
+   "missed": 1,
+   "cost": 8
+  },
+  {
+   "name": "E meta p=0 v=4 s=2",
+   "cfg": {
+    "search": "hybrid",
+    "rerank": "minilm",
+    "metadata": "product_version",
+    "meta_product_penalty": 0,
+    "meta_version_penalty": 4,
+    "meta_stale_penalty": 2
+   },
+   "recall": 0.891,
+   "precision": 0.725,
+   "mrr": 0.871,
+   "by_type": {
+    "exact_code": 1.0,
+    "paraphrase": 0.909,
+    "multi_source": 0.667,
+    "version_conflict": 0.9
+   },
+   "cutoff": 3.298,
+   "unnecessary": 5,
+   "missed": 1,
+   "cost": 8
+  },
+  {
+   "name": "E meta p=2 v=0 s=0",
+   "cfg": {
+    "search": "hybrid",
+    "rerank": "minilm",
+    "metadata": "product_version",
+    "meta_product_penalty": 2,
+    "meta_version_penalty": 0,
+    "meta_stale_penalty": 0
+   },
+   "recall": 0.875,
+   "precision": 0.719,
+   "mrr": 0.871,
+   "by_type": {
+    "exact_code": 1.0,
+    "paraphrase": 0.909,
+    "multi_source": 0.667,
+    "version_conflict": 0.8
+   },
+   "cutoff": 3.298,
+   "unnecessary": 5,
+   "missed": 1,
+   "cost": 8
+  },
+  {
+   "name": "E meta p=2 v=0 s=2",
+   "cfg": {
+    "search": "hybrid",
+    "rerank": "minilm",
+    "metadata": "product_version",
+    "meta_product_penalty": 2,
+    "meta_version_penalty": 0,
+    "meta_stale_penalty": 2
+   },
+   "recall": 0.875,
+   "precision": 0.719,
+   "mrr": 0.871,
+   "by_type": {
+    "exact_code": 1.0,
+    "paraphrase": 0.909,
+    "multi_source": 0.667,
+    "version_conflict": 0.8
+   },
+   "cutoff": 3.298,
+   "unnecessary": 5,
+   "missed": 1,
+   "cost": 8
+  },
+  {
+   "name": "E meta p=2 v=2 s=0",
+   "cfg": {
+    "search": "hybrid",
+    "rerank": "minilm",
+    "metadata": "product_version",
+    "meta_product_penalty": 2,
+    "meta_version_penalty": 2,
+    "meta_stale_penalty": 0
+   },
+   "recall": 0.891,
+   "precision": 0.738,
+   "mrr": 0.871,
+   "by_type": {
+    "exact_code": 1.0,
+    "paraphrase": 0.909,
+    "multi_source": 0.667,
+    "version_conflict": 0.9
+   },
+   "cutoff": 3.298,
+   "unnecessary": 5,
+   "missed": 1,
+   "cost": 8
+  },
+  {
+   "name": "E meta p=2 v=2 s=2",
+   "cfg": {
+    "search": "hybrid",
+    "rerank": "minilm",
+    "metadata": "product_version",
+    "meta_product_penalty": 2,
+    "meta_version_penalty": 2,
+    "meta_stale_penalty": 2
+   },
+   "recall": 0.891,
+   "precision": 0.738,
+   "mrr": 0.871,
+   "by_type": {
+    "exact_code": 1.0,
+    "paraphrase": 0.909,
+    "multi_source": 0.667,
+    "version_conflict": 0.9
+   },
+   "cutoff": 3.298,
+   "unnecessary": 5,
+   "missed": 1,
+   "cost": 8
+  },
+  {
+   "name": "E meta p=2 v=4 s=0",
+   "cfg": {
+    "search": "hybrid",
+    "rerank": "minilm",
+    "metadata": "product_version",
+    "meta_product_penalty": 2,
+    "meta_version_penalty": 4,
+    "meta_stale_penalty": 0
+   },
+   "recall": 0.891,
+   "precision": 0.731,
+   "mrr": 0.871,
+   "by_type": {
+    "exact_code": 1.0,
+    "paraphrase": 0.909,
+    "multi_source": 0.667,
+    "version_conflict": 0.9
+   },
+   "cutoff": 3.298,
+   "unnecessary": 5,
+   "missed": 1,
+   "cost": 8
+  },
+  {
+   "name": "E meta p=2 v=4 s=2",
+   "cfg": {
+    "search": "hybrid",
+    "rerank": "minilm",
+    "metadata": "product_version",
+    "meta_product_penalty": 2,
+    "meta_version_penalty": 4,
+    "meta_stale_penalty": 2
+   },
+   "recall": 0.891,
+   "precision": 0.731,
+   "mrr": 0.871,
+   "by_type": {
+    "exact_code": 1.0,
+    "paraphrase": 0.909,
+    "multi_source": 0.667,
+    "version_conflict": 0.9
+   },
+   "cutoff": 3.298,
+   "unnecessary": 5,
+   "missed": 1,
+   "cost": 8
+  },
+  {
+   "name": "E meta p=4 v=0 s=0",
+   "cfg": {
+    "search": "hybrid",
+    "rerank": "minilm",
+    "metadata": "product_version",
+    "meta_product_penalty": 4,
+    "meta_version_penalty": 0,
+    "meta_stale_penalty": 0
+   },
+   "recall": 0.875,
+   "precision": 0.725,
+   "mrr": 0.871,
+   "by_type": {
+    "exact_code": 1.0,
+    "paraphrase": 0.909,
+    "multi_source": 0.667,
+    "version_conflict": 0.8
+   },
+   "cutoff": 3.298,
+   "unnecessary": 5,
+   "missed": 1,
+   "cost": 8
+  },
+  {
+   "name": "E meta p=4 v=0 s=2",
+   "cfg": {
+    "search": "hybrid",
+    "rerank": "minilm",
+    "metadata": "product_version",
+    "meta_product_penalty": 4,
+    "meta_version_penalty": 0,
+    "meta_stale_penalty": 2
+   },
+   "recall": 0.875,
+   "precision": 0.725,
+   "mrr": 0.871,
+   "by_type": {
+    "exact_code": 1.0,
+    "paraphrase": 0.909,
+    "multi_source": 0.667,
+    "version_conflict": 0.8
+   },
+   "cutoff": 3.298,
+   "unnecessary": 5,
+   "missed": 1,
+   "cost": 8
+  },
+  {
+   "name": "E meta p=4 v=2 s=0",
+   "cfg": {
+    "search": "hybrid",
+    "rerank": "minilm",
+    "metadata": "product_version",
+    "meta_product_penalty": 4,
+    "meta_version_penalty": 2,
+    "meta_stale_penalty": 0
+   },
+   "recall": 0.891,
+   "precision": 0.744,
+   "mrr": 0.871,
+   "by_type": {
+    "exact_code": 1.0,
+    "paraphrase": 0.909,
+    "multi_source": 0.667,
+    "version_conflict": 0.9
+   },
+   "cutoff": 3.298,
+   "unnecessary": 5,
+   "missed": 1,
+   "cost": 8
+  },
+  {
+   "name": "E meta p=4 v=2 s=2",
+   "cfg": {
+    "search": "hybrid",
+    "rerank": "minilm",
+    "metadata": "product_version",
+    "meta_product_penalty": 4,
+    "meta_version_penalty": 2,
+    "meta_stale_penalty": 2
+   },
+   "recall": 0.891,
+   "precision": 0.744,
+   "mrr": 0.871,
+   "by_type": {
+    "exact_code": 1.0,
+    "paraphrase": 0.909,
+    "multi_source": 0.667,
+    "version_conflict": 0.9
+   },
+   "cutoff": 3.298,
+   "unnecessary": 5,
+   "missed": 1,
+   "cost": 8
+  },
+  {
+   "name": "E meta p=4 v=4 s=0",
+   "cfg": {
+    "search": "hybrid",
+    "rerank": "minilm",
+    "metadata": "product_version",
+    "meta_product_penalty": 4,
+    "meta_version_penalty": 4,
+    "meta_stale_penalty": 0
+   },
+   "recall": 0.891,
+   "precision": 0.738,
+   "mrr": 0.871,
+   "by_type": {
+    "exact_code": 1.0,
+    "paraphrase": 0.909,
+    "multi_source": 0.667,
+    "version_conflict": 0.9
+   },
+   "cutoff": 3.298,
+   "unnecessary": 5,
+   "missed": 1,
+   "cost": 8
+  },
+  {
+   "name": "E meta p=4 v=4 s=2",
+   "cfg": {
+    "search": "hybrid",
+    "rerank": "minilm",
+    "metadata": "product_version",
+    "meta_product_penalty": 4,
+    "meta_version_penalty": 4,
+    "meta_stale_penalty": 2
+   },
+   "recall": 0.891,
+   "precision": 0.738,
+   "mrr": 0.871,
+   "by_type": {
+    "exact_code": 1.0,
+    "paraphrase": 0.909,
+    "multi_source": 0.667,
+    "version_conflict": 0.9
+   },
+   "cutoff": 3.298,
+   "unnecessary": 5,
+   "missed": 1,
+   "cost": 8
+  }
+ ]
+}

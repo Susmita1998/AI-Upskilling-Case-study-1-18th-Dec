@@ -1,0 +1,44 @@
+{
+ "version": "v2",
+ "embed_model": "bge-small",
+ "search": "hybrid",
+ "candidates": 20,
+ "top_k": 5,
+ "rrf_k": 60,
+ "rerank": "minilm",
+ "rerank_n": 10,
+ "metadata": "product_version",
+ "meta_product_penalty": 4,
+ "meta_version_penalty": 2,
+ "meta_stale_penalty": 0,
+ "general_lane": 0,
+ "conflict_notes": true,
+ "cutoff": {
+  "type": "rerank",
+  "value": 3.298,
+  "hi": 7.947
+ },
+ "cutoffs": {
+  "rerank": {
+   "type": "rerank",
+   "value": 3.298,
+   "hi": 7.947
+  },
+  "fused": {
+   "type": "fused",
+   "value": 0.731,
+   "hi": 1.0
+  },
+  "bm25": {
+   "type": "bm25",
+   "value": 23.219,
+   "hi": 33.743
+  }
+ },
+ "evidence_budget": 3000,
+ "top_reserve": 0.4,
+ "effort": "low",
+ "max_tokens": 4000,
+ "rerank_timeout_s": 2.0,
+ "meta_ticket_penalty": 0.0
+}

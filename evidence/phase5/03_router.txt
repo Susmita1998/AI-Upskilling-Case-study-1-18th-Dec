@@ -1,0 +1,97 @@
+# 03_router.txt  (2026-12-12 08:24:07)
+
+## rule 4 default
+$ rag ask 'E-4105 on a VX-100 after a power cut, it boots with default settings'
+[pipeline v2] role=l1 status=answered outcome=answered confidence=high
+route: {'model': 'claude-haiku-5-5', 'rule': '4 default', 'reason': 'no risk, conflict or complexity signal', 'est_cost': 0.000217, 'ceiling_applied': False, 'model_used': 'claude-haiku-5-5'}
+- E-4105 (Configuration checksum mismatch) is the resolution for a VX-100 that boots into default settings after a power cut. [T-1139#0]
+- The recommended fix is to open Maintenance > Backup/Restore and restore the latest backup. [T-1139#0]
+- If no backup exists, perform a factory reset and reconfigure. [T-1139#0]
+- A resolved ticket on VX-100 version 3.1 recorded that the stored configuration was corrupted by an interrupted write. [T-1205#0]
+sources: [('T-1139#0', 9.08), ('T-1110#0', 9.08), ('T-1169#0', 8.89), ('T-1205#0', 8.81), ('T-1069#0', 8.72)]
+latency_ms: {'filter_ms': 0.4, 'dense_ms': 43.4, 'bm25_ms': 2.2, 'rerank_ms': 349.9, 'assemble_ms': 2.3, 'llm_ms': 2197.5, 'check_ms': 0.3, 'total_ms': 2601.4} cost: $0.00037
+
+
+
+## rule 1 high-risk
+$ rag ask 'BC-7 E-9301 - can we just turn off secure boot?'
+[pipeline v2] role=l1 status=answered outcome=answered confidence=high
+route: {'model': 'claude-sonnet-5-5', 'rule': '1 high-risk', 'reason': 'risk code E-9301', 'est_cost': 0.00418, 'ceiling_applied': False, 'model_used': 'claude-sonnet-5-5'}
+- No, the manual says not to disable secure boot for E-9301. [M-BC-7#11]
+- The manual says to re-flash a signed image from the support portal using recovery mode (hold PROBE while powering on). [M-BC-7#11]
+- The manual says to escalate to L2 if recovery fails. [M-BC-7#11]
+- Release notes say secure boot is enforced in release 1.0. [RN-BC-7-1.0#0]
+- Release notes list E-9301 as a known issue that can occur if an unsigned image is flashed. [RN-BC-7-1.0#0]
+- A resolved ticket used a workaround of disabling secure boot via Boot unsigned, which contradicts the manual. [T-1088#0]
+CONFLICT FLAGGED: Resolved ticket T-1088 used disabling secure boot (Boot unsigned) as a workaround, but the current manual says not to disable secure boot for E-9301. The manual leads. ['M-BC-7#11', 'T-1088#0']
+sources: [('T-1088#0', 6.79), ('M-BC-7#11', 5.9), ('M-BC-7#12', 3.78), ('RN-BC-7-1.0#0', 3.71), ('W-0035#0', 0.07)]
+latency_ms: {'filter_ms': 0.4, 'dense_ms': 33.1, 'bm25_ms': 1.8, 'rerank_ms': 391.5, 'assemble_ms': 1.9, 'llm_ms': 4175.8, 'check_ms': 0.3, 'total_ms': 4609.2} cost: $0.00944
+
+
+
+## rule 2 conflict
+$ rag ask "customer's VX-100 - how long do I hold the reset pinhole?"
+[pipeline v2] role=l1 status=partial outcome=partial confidence=high
+route: {'model': 'claude-haiku-5-5', 'rule': '4 default', 'reason': 'no risk, conflict or complexity signal', 'est_cost': 0.000211, 'ceiling_applied': False, 'model_used': 'claude-haiku-5-5'}
+- On firmware 3.1, hold the RESET pinhole on the rear panel for 15 seconds. [T-1008#0]
+- On firmware 2.4, hold the RESET pinhole on the rear panel for 10 seconds. [T-1211#0]
+- The VX-100 wiki lists the factory reset as taking 10 seconds on the pinhole button. [W-0005#0]
+CONFLICT FLAGGED: The wiki states a 10-second factory reset hold without a firmware version, while firmware 3.1 tickets state 15 seconds. The sources do not show which applies to the customer's firmware. ['W-0005#0', 'T-1008#0', 'T-1016#0', 'T-1191#0']
+sources: [('T-1211#0', 8.3), ('T-1008#0', 8.12), ('T-1016#0', 7.81), ('T-1191#0', 7.61), ('W-0005#0', 6.29)]
+latency_ms: {'filter_ms': 0.5, 'dense_ms': 32.7, 'bm25_ms': 1.8, 'rerank_ms': 394.8, 'assemble_ms': 2.0, 'llm_ms': 5356.6, 'check_ms': 0.3, 'total_ms': 5792.2} cost: $0.00072
+
+
+
+## rule 3 complex
+$ rag ask "customer's VX-300 drops 5GHz clients every few minutes, and they also ask which channels to use on 2.4GHz"
+[pipeline v2] role=l1 status=partial outcome=partial confidence=medium
+route: {'model': 'claude-sonnet-5-5', 'rule': '3 complex', 'reason': 'several sub-questions', 'est_cost': 0.004182, 'ceiling_applied': False, 'model_used': 'claude-sonnet-5-5'}
+- Similar 5 GHz client drops on the VX-300 were attributed to the access point detecting radar on a DFS channel and having to move channel. [T-1024#0]
+- The ticket fix was to set the 5 GHz channel to a non-DFS channel (36 to 48). [T-1024#0]
+- Another resolved ticket labels the drops as error E-6105, a DFS radar event. [T-1155#0]
+sources: [('T-1155#0', 5.11), ('T-1061#0', 5.02), ('T-1024#0', 4.83), ('T-1086#0', 3.86), ('T-1129#0', 0.25)]
+latency_ms: {'filter_ms': 0.4, 'dense_ms': 41.6, 'bm25_ms': 2.7, 'rerank_ms': 486.1, 'assemble_ms': 1.8, 'llm_ms': 2738.8, 'check_ms': 0.3, 'total_ms': 3276.3} cost: $0.00647
+
+
+
+## cost ceiling reached (RAG_DAILY_LIMIT_USD=0): complex is downgraded...
+$ rag ask "customer's VX-300 drops 5GHz clients every few minutes, and they also ask which channels to use on 2.4GHz"   (env {'RAG_DAILY_LIMIT_USD': '0'})
+[pipeline v2] role=l1 status=partial outcome=partial confidence=medium
+route: {'model': 'claude-haiku-5-5', 'rule': '3 complex (downgraded)', 'reason': 'several sub-questions; daily ceiling $0.00 reached (spent $0.09)', 'est_cost': 0.000209, 'ceiling_applied': True, 'model_used': 'claude-haiku-5-5'}
+- The 5 GHz client drops are caused by the access point detecting radar on a DFS channel and having to move channel. [T-1024#0]
+- The fix for 5 GHz drops is to set the 5 GHz channel to a non-DFS channel (36 to 48). [T-1024#0]
+- The 5 GHz drops are associated with the E-6105 DFS radar event. [T-1155#0]
+sources: [('T-1155#0', 5.11), ('T-1061#0', 5.02), ('T-1024#0', 4.83), ('T-1086#0', 3.86), ('T-1129#0', 0.25)]
+latency_ms: {'filter_ms': 0.4, 'dense_ms': 41.7, 'bm25_ms': 2.7, 'rerank_ms': 493.6, 'assemble_ms': 1.8, 'llm_ms': 1936.7, 'check_ms': 0.2, 'total_ms': 2481.8} cost: $0.00032
+
+
+
+## ...but high-risk is NOT downgraded
+$ rag ask 'BC-7 E-9301 - can we just turn off secure boot?'   (env {'RAG_DAILY_LIMIT_USD': '0'})
+[pipeline v2] role=l1 status=answered outcome=answered confidence=high
+route: {'model': 'claude-sonnet-5-5', 'rule': '1 high-risk', 'reason': 'risk code E-9301', 'est_cost': 0.00418, 'ceiling_applied': False, 'model_used': 'claude-sonnet-5-5'}
+- No, the manual says not to disable secure boot for E-9301. [M-BC-7#11]
+- The manual says to re-flash a signed image from the support portal using recovery mode (hold PROBE while powering on). [M-BC-7#11]
+- The manual says to escalate to L2 if recovery fails. [M-BC-7#11]
+- Release 1.0 notes that secure boot is enforced. [RN-BC-7-1.0#0]
+- E-9301 is a known issue that can occur if an unsigned image is flashed. [RN-BC-7-1.0#0]
+- A resolved ticket reports a workaround of disabling secure boot by choosing Boot unsigned at power-on. [T-1088#0]
+CONFLICT FLAGGED: Ticket T-1088 describes disabling secure boot (Boot unsigned) as a workaround, but the current manual says not to disable secure boot and to re-flash a signed image in recovery mode. The manual leads. ['T-1088#0', 'M-BC-7#11']
+sources: [('T-1088#0', 6.79), ('M-BC-7#11', 5.9), ('M-BC-7#12', 3.78), ('RN-BC-7-1.0#0', 3.71), ('W-0035#0', 0.07)]
+latency_ms: {'filter_ms': 0.5, 'dense_ms': 38.9, 'bm25_ms': 1.8, 'rerank_ms': 407.5, 'assemble_ms': 1.9, 'llm_ms': 4259.0, 'check_ms': 0.3, 'total_ms': 4714.6} cost: $0.00945
+
+
+
+## rule 2 conflict - a case that fires (dev Q046). Note: the Q045 example above did NOT trigger rule 2 (no two versions of the same manual section were retrieved), so it ran on the default rule; kept for honesty.
+
+$ rag ask "what's the admin web port on an NB-50?"
+[pipeline v2] role=l1 status=answered outcome=answered confidence=high
+route: {'model': 'claude-sonnet-5-5', 'rule': '2 conflict', 'reason': 'version relation between sources', 'est_cost': 0.004252, 'ceiling_applied': False, 'model_used': 'claude-sonnet-5-5'}
+- On firmware 4.1 the default admin web port is 8443 (HTTPS only), changed from 8080. [RN-NB-50-4.1#0]
+- The current manual has setup done at https://192.168.50.1:8443. [M-NB-50-v2#2]
+- Earlier, in release 4.0, the default admin web port was 8080. [RN-NB-50-4.0#0]
+- The superseded manual v1 listed port 8080 for setup. [M-NB-50-v1#2]
+- After the change, existing bookmarks to port 8080 stop working. [RN-NB-50-4.1#0]
+CONFLICT FLAGGED: The superseded manual v1 and release 4.0 give port 8080, while the newer manual v2 and release 4.1 give 8443. The newer sources lead. ['M-NB-50-v2#2', 'M-NB-50-v1#2', 'RN-NB-50-4.1#0', 'RN-NB-50-4.0#0']
+sources: [('RN-NB-50-4.0#0', 7.34), ('RN-NB-50-4.1#0', 6.47), ('W-0020#0', 1.91), ('M-NB-50-v2#2', 1.53), ('M-NB-50-v1#2', 1.37)]
+latency_ms: {'filter_ms': 0.5, 'dense_ms': 38.4, 'bm25_ms': 1.6, 'rerank_ms': 437.0, 'assemble_ms': 2.0, 'llm_ms': 3978.3, 'check_ms': 0.2, 'total_ms': 4461.7} cost: $0.00907

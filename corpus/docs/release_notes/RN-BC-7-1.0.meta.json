@@ -1,0 +1,13 @@
+{
+ "doc_id": "RN-BC-7-1.0",
+ "type": "release_note",
+ "title": "Beacon BC-7 Sensor Hub Release Notes 1.0",
+ "product": "BC-7",
+ "sku": "BC-7",
+ "version": "1.0",
+ "date": "2025-08-28",
+ "supersedes": "",
+ "access": "public",
+ "status": "current",
+ "file": "release_notes/RN-BC-7-1.0.pdf"
+}

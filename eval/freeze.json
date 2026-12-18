@@ -1,0 +1,7 @@
+{
+ "frozen_at": "2026-12-12T06:00:43",
+ "test_split_sha256": "e8675ee47ded271fb6d8cec2df50f9de6cd0be5d03b22025d647104b306b03e3",
+ "n_test": 30,
+ "chunking_md_sha256": "2f97ee16f663b21fb9b644d93b638ecf31d5bc1c25121c1f121c884f086f6dd0",
+ "note": "Test split is frozen: no tuning on it. runner.py refuses to run if this hash no longer matches."
+}

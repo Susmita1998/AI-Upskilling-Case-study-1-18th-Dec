@@ -1,0 +1,874 @@
+{
+ "VX-100": {
+  "name": "Veltrix VX-100 Edge Router",
+  "kind": "router",
+  "ip": "192.168.10.1",
+  "admin_port": {
+   "v1": 8443,
+   "v2": 8443
+  },
+  "fw": {
+   "v1": "2.4",
+   "v2": "3.1"
+  },
+  "reset_button": "RESET pinhole on the rear panel",
+  "reset_hold": {
+   "v1": 10,
+   "v2": 15
+  },
+  "reset_led": "status LED blinks amber three times, then turns solid green",
+  "fw_wait_min": 5,
+  "backup_path": "Maintenance > Backup/Restore",
+  "specs": [
+   [
+    "Ports",
+    "4 x 1GbE LAN, 1 x 1GbE WAN"
+   ],
+   [
+    "Power",
+    "12 V DC, 18 W maximum"
+   ],
+   [
+    "Operating temperature",
+    "0 to 40 C"
+   ],
+   [
+    "Max concurrent NAT sessions",
+    "65,000"
+   ],
+   [
+    "Dimensions",
+    "220 x 140 x 32 mm"
+   ]
+  ],
+  "leds": [
+   [
+    "STATUS solid green",
+    "Normal operation"
+   ],
+   [
+    "STATUS blinking amber",
+    "Booting or applying firmware"
+   ],
+   [
+    "WAN off",
+    "No link on the WAN port"
+   ]
+  ],
+  "errors": [
+   {
+    "code": "E-4012",
+    "title": "WAN link negotiation failed",
+    "symptom": "internet keeps dropping and the WAN light is amber",
+    "cause": "the upstream modem is forced to a fixed speed that does not match the router",
+    "steps": [
+     "Set the modem port to auto-negotiate",
+     "If the modem cannot be changed, set Network > WAN > Link speed to 100M Full",
+     "Power-cycle the router"
+    ],
+    "risk": false
+   },
+   {
+    "code": "E-4021",
+    "title": "LAN port overcurrent protection tripped",
+    "symptom": "LAN ports 3 and 4 went dead and the router shows an error",
+    "cause": "a shorted or damaged Ethernet cable on LAN port 3 or 4 triggered overcurrent protection",
+    "steps": [
+     "Unplug all cables from LAN ports 1 to 4",
+     "Power-cycle the router",
+     "Reconnect the cables one at a time and replace the one that trips the error again"
+    ],
+    "risk": false
+   },
+   {
+    "code": "E-4105",
+    "title": "Configuration checksum mismatch",
+    "symptom": "router boots into default settings after a power cut",
+    "cause": "the stored configuration was corrupted by an interrupted write",
+    "steps": [
+     "Open Maintenance > Backup/Restore and restore the latest backup",
+     "If no backup exists, perform a factory reset and reconfigure"
+    ],
+    "risk": false
+   },
+   {
+    "code": "E-4210",
+    "title": "DHCP pool exhausted",
+    "symptom": "new devices cannot get an IP address",
+    "cause": "the DHCP pool is full because the lease time is 24 hours",
+    "steps": [
+     "Enlarge the DHCP pool",
+     "Reduce the lease time from 24 hours to 2 hours"
+    ],
+    "risk": false
+   },
+   {
+    "code": "E-4330",
+    "title": "Thermal throttling active",
+    "symptom": "router is slow and hot to the touch",
+    "cause": "ambient temperature above 40 C or blocked vents",
+    "steps": [
+     "Move the router to a ventilated spot",
+     "Keep 10 cm of free space around all sides"
+    ],
+    "risk": false
+   },
+   {
+    "code": "E-4402",
+    "title": "Firmware image signature invalid",
+    "symptom": "firmware update fails at 90 percent",
+    "cause": "the uploaded image is corrupt or is not a signed Veltrix image",
+    "steps": [
+     "Do not power off the router",
+     "Download the image again from the support portal and verify its SHA-256 checksum",
+     "Retry the update; if it still fails, boot into recovery mode (hold RESET while powering on) and re-flash"
+    ],
+    "risk": true
+   }
+  ]
+ },
+ "VX-200": {
+  "name": "Veltrix VX-200 Managed Switch",
+  "kind": "switch",
+  "ip": "192.168.20.1",
+  "admin_port": {
+   "v1": 443,
+   "v2": 443
+  },
+  "fw": {
+   "v1": "1.8",
+   "v2": "2.0"
+  },
+  "reset_button": "MODE button on the front panel",
+  "reset_hold": 12,
+  "reset_led": "all port LEDs flash twice and the SYS LED turns solid green",
+  "fw_wait_min": 8,
+  "backup_path": "System > Configuration > Export",
+  "poe_budget_w": {
+   "v1": 240,
+   "v2": 370
+  },
+  "max_vlans": {
+   "v1": 128,
+   "v2": 256
+  },
+  "specs": [
+   [
+    "Ports",
+    "24 x 1GbE PoE+, 4 x 10G SFP+"
+   ],
+   [
+    "Power",
+    "100-240 V AC, 480 W maximum"
+   ],
+   [
+    "Operating temperature",
+    "0 to 45 C"
+   ],
+   [
+    "MAC address table",
+    "16,000 entries"
+   ],
+   [
+    "Dimensions",
+    "440 x 260 x 44 mm (1U)"
+   ]
+  ],
+  "leds": [
+   [
+    "SYS solid green",
+    "Normal operation"
+   ],
+   [
+    "SYS blinking red",
+    "Fault, see error code in the web UI"
+   ],
+   [
+    "PoE amber",
+    "Port budget limit reached"
+   ]
+  ],
+  "errors": [
+   {
+    "code": "E-5011",
+    "title": "SFP+ module unsupported",
+    "symptom": "the 10G port stays down with a third-party transceiver",
+    "cause": "the inserted SFP+ module is not on the supported optics list",
+    "steps": [
+     "Replace the module with a Veltrix-certified SFP+",
+     "Check System > Optics for the supported list"
+    ],
+    "risk": false
+   },
+   {
+    "code": "E-5024",
+    "title": "PoE budget exceeded",
+    "symptom": "PoE cameras keep rebooting on the switch",
+    "cause": "the total PoE draw exceeds the switch power budget",
+    "steps": [
+     "Open PoE > Status to see per-port draw",
+     "Move high-power devices to a second switch or lower the port priority of non-critical devices"
+    ],
+    "risk": false
+   },
+   {
+    "code": "E-5107",
+    "title": "Spanning-tree loop detected",
+    "symptom": "network goes slow and the SYS LED blinks red",
+    "cause": "a cabling loop between two switch ports",
+    "steps": [
+     "Find the looped cable using the port with the highest broadcast counter",
+     "Unplug it and enable BPDU guard on edge ports"
+    ],
+    "risk": false
+   },
+   {
+    "code": "E-5230",
+    "title": "VLAN table full",
+    "symptom": "cannot create more VLANs, the web UI refuses",
+    "cause": "the maximum VLAN count has been reached",
+    "steps": [
+     "Delete unused VLANs",
+     "Consolidate VLANs, or upgrade firmware to a release with a larger VLAN table"
+    ],
+    "risk": false
+   },
+   {
+    "code": "E-5301",
+    "title": "Fan failure",
+    "symptom": "switch is loud then shuts down ports",
+    "cause": "one of the two fans stopped",
+    "steps": [
+     "Power off and replace the fan tray",
+     "Raise an RMA if the new tray fails too"
+    ],
+    "risk": false
+   },
+   {
+    "code": "E-5402",
+    "title": "Firmware flash verification failed",
+    "symptom": "switch will not boot after update",
+    "cause": "the flash write did not verify, usually after power was lost mid-update",
+    "steps": [
+     "Do not power-cycle repeatedly",
+     "Connect to the console port at 115200 baud and run recovery from the boot menu",
+     "Escalate to L2 if recovery fails"
+    ],
+    "risk": true
+   }
+  ]
+ },
+ "VX-300": {
+  "name": "Veltrix VX-300 Wi-Fi Access Point",
+  "kind": "access point",
+  "ip": "192.168.30.1",
+  "admin_port": 443,
+  "fw": "1.3",
+  "reset_button": "RESET button next to the LAN port",
+  "reset_hold": 8,
+  "reset_led": "the ring LED flashes white for 2 seconds and then pulses blue",
+  "fw_wait_min": 4,
+  "backup_path": "Settings > Backup",
+  "specs": [
+   [
+    "Radios",
+    "2.4 GHz 2x2 and 5 GHz 4x4"
+   ],
+   [
+    "Power",
+    "802.3at PoE+, 21 W maximum"
+   ],
+   [
+    "Operating temperature",
+    "-10 to 50 C"
+   ],
+   [
+    "Max clients per radio",
+    "256"
+   ],
+   [
+    "Dimensions",
+    "190 mm diameter, 36 mm height"
+   ]
+  ],
+  "leds": [
+   [
+    "Ring solid blue",
+    "Connected to controller"
+   ],
+   [
+    "Ring pulsing blue",
+    "Ready to be adopted"
+   ],
+   [
+    "Ring solid red",
+    "Fault"
+   ]
+  ],
+  "errors": [
+   {
+    "code": "E-6010",
+    "title": "Radio calibration failed",
+    "symptom": "5 GHz radio never comes up",
+    "cause": "the 5 GHz radio failed its start-up calibration",
+    "steps": [
+     "Reboot the access point",
+     "If it repeats, factory reset and re-adopt it"
+    ],
+    "risk": false
+   },
+   {
+    "code": "E-6022",
+    "title": "Controller unreachable",
+    "symptom": "access point ring LED is red and clients cannot connect",
+    "cause": "the access point cannot reach the Veltrix Manager controller on TCP 8883",
+    "steps": [
+     "Check that TCP port 8883 is open from the AP VLAN to the controller",
+     "Verify DNS resolves the controller name"
+    ],
+    "risk": false
+   },
+   {
+    "code": "E-6105",
+    "title": "DFS radar event",
+    "symptom": "5 GHz clients drop for about a minute at random times",
+    "cause": "the access point detected radar on a DFS channel and had to move channel",
+    "steps": [
+     "Set the 5 GHz channel to a non-DFS channel (36 to 48)"
+    ],
+    "risk": false
+   },
+   {
+    "code": "E-6210",
+    "title": "PoE input undervoltage",
+    "symptom": "access point reboots under load",
+    "cause": "the PoE source provides less than 802.3at power",
+    "steps": [
+     "Use a PoE+ (802.3at) port or injector",
+     "Do not use an 802.3af port"
+    ],
+    "risk": false
+   },
+   {
+    "code": "E-6402",
+    "title": "Firmware update interrupted",
+    "symptom": "AP stuck with a flashing amber ring after update",
+    "cause": "power or network was lost during the update",
+    "steps": [
+     "Leave the AP powered for 10 minutes",
+     "Then hold RESET for 8 seconds to force recovery boot and re-run the update"
+    ],
+    "risk": true
+   }
+  ]
+ },
+ "NB-50": {
+  "name": "NodeBox NB-50 Network Storage",
+  "kind": "NAS",
+  "ip": "192.168.50.1",
+  "admin_port": {
+   "v1": 8080,
+   "v2": 8443
+  },
+  "fw": {
+   "v1": "4.0",
+   "v2": "4.1"
+  },
+  "reset_button": "RESET pinhole on the rear panel",
+  "reset_hold": 10,
+  "reset_led": "the power LED blinks blue four times",
+  "fw_wait_min": 12,
+  "backup_path": "Control Panel > System > Config backup",
+  "specs": [
+   [
+    "Drive bays",
+    "2 x 3.5 inch, fixed (not hot-swap)"
+   ],
+   [
+    "RAID levels",
+    "RAID 0, RAID 1"
+   ],
+   [
+    "Power",
+    "12 V DC, 36 W maximum"
+   ],
+   [
+    "Operating temperature",
+    "5 to 35 C"
+   ],
+   [
+    "Network",
+    "1 x 1GbE"
+   ]
+  ],
+  "leds": [
+   [
+    "POWER solid blue",
+    "Normal operation"
+   ],
+   [
+    "DISK1 or DISK2 amber",
+    "Drive warning"
+   ],
+   [
+    "POWER blinking red",
+    "Fault"
+   ]
+  ],
+  "errors": [
+   {
+    "code": "E-7010",
+    "title": "Disk bay 1 SMART warning",
+    "symptom": "disk 1 light is amber and the web UI shows a drive health warning",
+    "cause": "the drive in bay 1 reports SMART reallocated sectors above the threshold",
+    "steps": [
+     "Back up the data first",
+     "Power off the NB-50 before swapping the drive because the bays are not hot-swap",
+     "Replace the drive and let RAID 1 rebuild"
+    ],
+    "risk": false
+   },
+   {
+    "code": "E-7021",
+    "title": "RAID 1 array degraded",
+    "symptom": "volume shows degraded and rebuild is not starting",
+    "cause": "one drive has dropped out of the RAID 1 mirror",
+    "steps": [
+     "Back up the remaining drive immediately",
+     "Power off, replace the failed drive, power on and start the rebuild from Storage Manager",
+     "Do not reboot repeatedly during a rebuild"
+    ],
+    "risk": true
+   },
+   {
+    "code": "E-7105",
+    "title": "Volume mount failed",
+    "symptom": "shares disappeared after a power outage",
+    "cause": "the file system was not cleanly unmounted",
+    "steps": [
+     "Open Storage Manager and choose Repair on the volume",
+     "Wait for the check to finish before using the shares"
+    ],
+    "risk": false
+   },
+   {
+    "code": "E-7230",
+    "title": "Share quota exceeded",
+    "symptom": "users cannot save files to a share",
+    "cause": "the share reached its configured quota",
+    "steps": [
+     "Raise the quota under Control Panel > Shares",
+     "Or ask users to delete old files"
+    ],
+    "risk": false
+   },
+   {
+    "code": "E-7402",
+    "title": "Firmware update rolled back",
+    "symptom": "the NB-50 reverted to the old firmware after an update",
+    "cause": "the update did not verify and the system rolled back safely",
+    "steps": [
+     "Download the image again and verify the checksum",
+     "Retry the update with a wired connection"
+    ],
+    "risk": false
+   }
+  ]
+ },
+ "NB-60": {
+  "name": "NodeBox NB-60 Network Storage",
+  "kind": "NAS",
+  "ip": "192.168.60.1",
+  "admin_port": 8443,
+  "fw": "4.1",
+  "reset_button": "RESET button on the front panel behind the door",
+  "reset_hold": 5,
+  "reset_led": "the power LED blinks blue four times",
+  "fw_wait_min": 12,
+  "backup_path": "Control Panel > System > Config backup",
+  "specs": [
+   [
+    "Drive bays",
+    "4 x 3.5 inch, hot-swap trays"
+   ],
+   [
+    "RAID levels",
+    "RAID 0, 1, 5, 6, 10"
+   ],
+   [
+    "Power",
+    "19 V DC, 90 W maximum"
+   ],
+   [
+    "Operating temperature",
+    "5 to 35 C"
+   ],
+   [
+    "Network",
+    "2 x 2.5GbE"
+   ]
+  ],
+  "leds": [
+   [
+    "POWER solid blue",
+    "Normal operation"
+   ],
+   [
+    "DISK1-DISK4 amber",
+    "Drive warning"
+   ],
+   [
+    "POWER blinking red",
+    "Fault"
+   ]
+  ],
+  "errors": [
+   {
+    "code": "E-7110",
+    "title": "Disk SMART warning",
+    "symptom": "one of the four disk lights is amber",
+    "cause": "a drive reports SMART reallocated sectors above the threshold",
+    "steps": [
+     "Identify the bay from Storage Manager",
+     "Hot-swap the tray with a new drive without powering off",
+     "Let the array rebuild"
+    ],
+    "risk": false
+   },
+   {
+    "code": "E-7121",
+    "title": "RAID array degraded",
+    "symptom": "volume degraded on the NB-60",
+    "cause": "a drive dropped out of a RAID 5 or RAID 6 array",
+    "steps": [
+     "Replace the failed drive in its hot-swap tray; no shutdown is needed",
+     "Monitor the rebuild in Storage Manager"
+    ],
+    "risk": true
+   },
+   {
+    "code": "E-7501",
+    "title": "Hot spare activated",
+    "symptom": "the NB-60 started a rebuild on its own",
+    "cause": "a configured hot spare took over for a failed drive",
+    "steps": [
+     "Replace the failed drive and assign it as the new hot spare"
+    ],
+    "risk": false
+   },
+   {
+    "code": "E-7340",
+    "title": "Cache battery low",
+    "symptom": "write performance dropped on the NB-60",
+    "cause": "the write-cache battery is below 20 percent capacity",
+    "steps": [
+     "Replace the cache battery module",
+     "Writes run in write-through mode until then"
+    ],
+    "risk": false
+   }
+  ]
+ },
+ "PG-10": {
+  "name": "PowerGate PG-10 UPS",
+  "kind": "UPS",
+  "ip": "192.168.90.1",
+  "admin_port": {
+   "v1": 80,
+   "v2": 80
+  },
+  "fw": {
+   "v1": "1.5",
+   "v2": "2.0"
+  },
+  "reset_button": "MENU button on the front display",
+  "reset_hold": 6,
+  "reset_led": "the display shows RST and then returns to the home screen",
+  "fw_wait_min": 6,
+  "backup_path": "Settings > Export",
+  "battery_months": {
+   "v1": 24,
+   "v2": 36
+  },
+  "specs": [
+   [
+    "Capacity",
+    "1000 VA / 600 W"
+   ],
+   [
+    "Runtime at half load",
+    "18 minutes"
+   ],
+   [
+    "Outlets",
+    "6 x IEC C13, 3 battery-backed"
+   ],
+   [
+    "Operating temperature",
+    "0 to 40 C"
+   ],
+   [
+    "Battery",
+    "Sealed lead-acid, 12 V 9 Ah"
+   ]
+  ],
+  "leds": [
+   [
+    "ONLINE green",
+    "Mains power OK"
+   ],
+   [
+    "BATT amber",
+    "Running on battery"
+   ],
+   [
+    "FAULT red",
+    "Fault"
+   ]
+  ],
+  "errors": [
+   {
+    "code": "E-8010",
+    "title": "Battery self-test failed",
+    "symptom": "the PG-10 beeps every 30 seconds after a test",
+    "cause": "the battery capacity is below the pass threshold",
+    "steps": [
+     "Charge the battery for 8 hours and test again",
+     "If it fails again, replace the battery"
+    ],
+    "risk": false
+   },
+   {
+    "code": "E-8021",
+    "title": "Output overload",
+    "symptom": "the PG-10 switched to bypass and beeps continuously",
+    "cause": "connected load exceeds 600 W",
+    "steps": [
+     "Unplug the largest loads",
+     "Keep total load below 600 W"
+    ],
+    "risk": false
+   },
+   {
+    "code": "E-8105",
+    "title": "Input voltage out of range",
+    "symptom": "the PG-10 keeps switching to battery with no outage",
+    "cause": "mains voltage is outside 90 to 150 V or 180 to 270 V",
+    "steps": [
+     "Test the wall outlet with a meter",
+     "Move the PG-10 to a different circuit"
+    ],
+    "risk": false
+   },
+   {
+    "code": "E-8230",
+    "title": "Battery replacement due",
+    "symptom": "the PG-10 shows a spanner icon",
+    "cause": "the battery has reached its replacement interval",
+    "steps": [
+     "Order a replacement battery kit",
+     "Replace the battery within 30 days"
+    ],
+    "risk": false
+   },
+   {
+    "code": "E-8301",
+    "title": "Battery over-temperature or swelling detected",
+    "symptom": "the PG-10 case feels hot or is bulging",
+    "cause": "the battery is overheating or swollen, which is a fire risk",
+    "steps": [
+     "Unplug the PG-10 from mains and disconnect the load immediately",
+     "Do not open the case or recharge the battery",
+     "Escalate to L2 and arrange a safe return"
+    ],
+    "risk": true
+   }
+  ]
+ },
+ "BC-7": {
+  "name": "Beacon BC-7 Sensor Hub",
+  "kind": "sensor hub",
+  "ip": "192.168.70.1",
+  "admin_port": 443,
+  "fw": "1.0",
+  "reset_button": "PROBE and MODE buttons together",
+  "reset_hold": 7,
+  "reset_led": "the ring LED flashes green three times",
+  "fw_wait_min": 3,
+  "backup_path": "Settings > Export",
+  "specs": [
+   [
+    "Probe inputs",
+    "8 wired or wireless probes"
+   ],
+   [
+    "Power",
+    "5 V USB-C, 10 W"
+   ],
+   [
+    "Operating temperature",
+    "-20 to 60 C"
+   ],
+   [
+    "Cloud sync interval",
+    "60 seconds"
+   ],
+   [
+    "Dimensions",
+    "110 x 80 x 28 mm"
+   ]
+  ],
+  "leds": [
+   [
+    "Ring solid green",
+    "Cloud connected"
+   ],
+   [
+    "Ring blinking yellow",
+    "Cloud sync failing"
+   ],
+   [
+    "Ring solid red",
+    "Fault"
+   ]
+  ],
+  "errors": [
+   {
+    "code": "E-9010",
+    "title": "Sensor probe disconnected",
+    "symptom": "one probe stopped reporting",
+    "cause": "the probe lost its wired or wireless connection",
+    "steps": [
+     "Check the probe cable or battery",
+     "Re-pair the wireless probe by holding MODE for 3 seconds"
+    ],
+    "risk": false
+   },
+   {
+    "code": "E-9022",
+    "title": "Cloud sync failed",
+    "symptom": "ring LED blinks yellow and readings are not in the dashboard",
+    "cause": "the hub cannot reach the Beacon cloud on TCP 443",
+    "steps": [
+     "Check the hub has internet access",
+     "Allow outbound TCP 443 to the Beacon cloud"
+    ],
+    "risk": false
+   },
+   {
+    "code": "E-9105",
+    "title": "Calibration drift",
+    "symptom": "temperature readings are off by a few degrees",
+    "cause": "the probe has drifted beyond 1.0 C of its reference",
+    "steps": [
+     "Recalibrate the probe in Settings > Probes",
+     "Replace the probe if drift returns"
+    ],
+    "risk": false
+   },
+   {
+    "code": "E-9210",
+    "title": "Low battery on remote probe",
+    "symptom": "wireless probe battery warning",
+    "cause": "the wireless probe battery is below 15 percent",
+    "steps": [
+     "Replace the CR2450 coin cell in the probe"
+    ],
+    "risk": false
+   },
+   {
+    "code": "E-9301",
+    "title": "Secure boot verification failed",
+    "symptom": "BC-7 will not boot and the ring is solid red",
+    "cause": "the bootloader rejected the firmware image signature",
+    "steps": [
+     "Do not disable secure boot",
+     "Re-flash a signed image from the support portal using recovery mode (hold PROBE while powering on)",
+     "Escalate to L2 if recovery fails"
+    ],
+    "risk": true
+   }
+  ]
+ },
+ "VM": {
+  "name": "Veltrix Manager (software)",
+  "kind": "software",
+  "ip": null,
+  "admin_port": 8443,
+  "fw": "5.2",
+  "reset_button": null,
+  "reset_hold": null,
+  "reset_led": null,
+  "fw_wait_min": 15,
+  "backup_path": "Admin > Backup",
+  "specs": [
+   [
+    "Supported devices",
+    "Up to 500 per instance"
+   ],
+   [
+    "Server OS",
+    "Ubuntu 22.04 or Windows Server 2022"
+   ],
+   [
+    "Minimum memory",
+    "8 GB RAM"
+   ],
+   [
+    "Database",
+    "Embedded PostgreSQL 15"
+   ],
+   [
+    "Default web port",
+    "TCP 8443"
+   ]
+  ],
+  "leds": [],
+  "errors": [
+   {
+    "code": "E-3010",
+    "title": "License expired",
+    "symptom": "Veltrix Manager shows a red banner and stops adding devices",
+    "cause": "the subscription license passed its end date",
+    "steps": [
+     "Open Admin > License and upload the renewed license file",
+     "Restart the Veltrix Manager service"
+    ],
+    "risk": false
+   },
+   {
+    "code": "E-3021",
+    "title": "Device discovery timeout",
+    "symptom": "discovery finds no devices",
+    "cause": "UDP 5353 multicast is blocked between the server and the device VLAN",
+    "steps": [
+     "Allow UDP 5353 between the server and the device VLAN",
+     "Or add the devices by IP address"
+    ],
+    "risk": false
+   },
+   {
+    "code": "E-3105",
+    "title": "Database migration failed",
+    "symptom": "upgrade of Veltrix Manager stops with a database error",
+    "cause": "the schema migration failed part-way and the database may be inconsistent",
+    "steps": [
+     "Do not restart the service",
+     "Restore the pre-upgrade database backup",
+     "Escalate to L2 before retrying the upgrade"
+    ],
+    "risk": true
+   },
+   {
+    "code": "E-3210",
+    "title": "Certificate chain invalid",
+    "symptom": "browsers warn about the Veltrix Manager certificate",
+    "cause": "the intermediate certificate is missing from the uploaded chain",
+    "steps": [
+     "Upload the full chain including the intermediate certificate under Admin > Certificates"
+    ],
+    "risk": false
+   }
+  ]
+ }
+}

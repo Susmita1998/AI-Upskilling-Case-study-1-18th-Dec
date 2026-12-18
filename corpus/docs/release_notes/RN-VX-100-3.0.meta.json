@@ -1,0 +1,13 @@
+{
+ "doc_id": "RN-VX-100-3.0",
+ "type": "release_note",
+ "title": "Veltrix VX-100 Edge Router Release Notes 3.0",
+ "product": "VX-100",
+ "sku": "VX-100",
+ "version": "3.0",
+ "date": "2025-02-20",
+ "supersedes": "",
+ "access": "public",
+ "status": "current",
+ "file": "release_notes/RN-VX-100-3.0.pdf"
+}

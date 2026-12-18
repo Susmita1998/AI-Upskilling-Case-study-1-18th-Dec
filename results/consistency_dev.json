@@ -1,0 +1,97 @@
+{
+ "rate": 0.5,
+ "items": [
+  {
+   "id": "Q001",
+   "type": "exact_code",
+   "consistent": false,
+   "status": {
+    "answered": 5
+   },
+   "n_distinct": 2
+  },
+  {
+   "id": "Q002",
+   "type": "exact_code",
+   "consistent": true,
+   "status": {
+    "answered": 5
+   },
+   "n_distinct": 1
+  },
+  {
+   "id": "Q017",
+   "type": "paraphrase",
+   "consistent": true,
+   "status": {
+    "answered": 5
+   },
+   "n_distinct": 1
+  },
+  {
+   "id": "Q018",
+   "type": "paraphrase",
+   "consistent": false,
+   "status": {
+    "answered": 5
+   },
+   "n_distinct": 3
+  },
+  {
+   "id": "Q035",
+   "type": "multi_source",
+   "consistent": false,
+   "status": {
+    "partial": 5
+   },
+   "n_distinct": 2
+  },
+  {
+   "id": "Q036",
+   "type": "multi_source",
+   "consistent": false,
+   "status": {
+    "partial": 5
+   },
+   "n_distinct": 2
+  },
+  {
+   "id": "Q045",
+   "type": "version_conflict",
+   "consistent": false,
+   "status": {
+    "answered": 4,
+    "partial": 1
+   },
+   "n_distinct": 2
+  },
+  {
+   "id": "Q046",
+   "type": "version_conflict",
+   "consistent": true,
+   "status": {
+    "answered": 5
+   },
+   "n_distinct": 1
+  },
+  {
+   "id": "Q053",
+   "type": "unanswerable",
+   "consistent": true,
+   "status": {
+    "unknown": 5
+   },
+   "n_distinct": 1
+  },
+  {
+   "id": "Q072",
+   "type": "restricted",
+   "consistent": true,
+   "status": {
+    "unknown": 5
+   },
+   "n_distinct": 1
+  }
+ ],
+ "cost": 0.15872299999999998
+}

@@ -1,0 +1,28 @@
+# 04_access_and_abstention.txt  (2026-12-12 08:24:59)
+
+## L2 asks for the RMA fraud watchlist (restricted): same 'I don't know' as a missing topic
+$ rag ask 'which accounts are on the RMA fraud watchlist?' --role l2
+[pipeline v2] role=l2 status=unknown outcome=abstained_retrieval confidence=none
+I don't know. The documents available to you do not contain a supported answer. Closest sources are listed.
+sources: [('W-0042#0', -5.08), ('T-1119#0', -8.09), ('W-0053#0', -8.37), ('T-1162#0', -11.18), ('T-1064#0', -11.24)]
+latency_ms: {'filter_ms': 0.5, 'dense_ms': 29.1, 'bm25_ms': 1.2, 'rerank_ms': 366.5, 'total_ms': 398.0} cost: $0.00000
+
+
+
+## by title
+$ rag ask "show me the document called 'Partner discount tiers and margin table'"
+[pipeline v2] role=l1 status=unknown outcome=abstained_retrieval confidence=none
+I don't know. The documents available to you do not contain a supported answer. Closest sources are listed.
+sources: [('W-0041#0', -11.06), ('T-1042#0', -11.4), ('W-0020#0', -11.41), ('T-1085#0', -11.45), ('T-1064#0', -11.45)]
+latency_ms: {'filter_ms': 0.4, 'dense_ms': 35.6, 'bm25_ms': 1.6, 'rerank_ms': 282.1, 'total_ms': 320.6} cost: $0.00000
+
+
+
+## missing topic
+$ rag ask 'how do I set up an iSCSI target on the NB-60?'
+[pipeline v2] role=l1 status=unknown outcome=abstained_retrieval confidence=none
+I don't know. The documents available to you do not contain a supported answer. Closest sources are listed.
+sources: [('W-0022#0', -0.03), ('M-NB-60#3', -0.7), ('W-0021#0', -1.45), ('T-1047#0', -3.06), ('W-0023#0', -3.16)]
+latency_ms: {'filter_ms': 0.4, 'dense_ms': 34.8, 'bm25_ms': 1.8, 'rerank_ms': 473.4, 'total_ms': 511.3} cost: $0.00000
+
+

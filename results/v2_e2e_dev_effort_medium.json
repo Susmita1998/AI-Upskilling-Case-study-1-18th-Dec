@@ -1,0 +1,1981 @@
+{
+ "summary": {
+  "n": 50,
+  "version": "v2",
+  "split": "dev",
+  "missed_abstention": {
+   "count": 0,
+   "of": 18
+  },
+  "unnecessary_abstention": {
+   "count": 5,
+   "of": 32
+  },
+  "groundedness": {
+   "supported": 79,
+   "claims": 82,
+   "rate": 0.963
+  },
+  "hallucination": {
+   "answers_with_unsupported": 3,
+   "of": 27
+  },
+  "citation_check": {
+   "claims_removed": 1,
+   "claims_total": 83
+  },
+  "fact_coverage": {
+   "rate": 0.845
+  },
+  "conflict_flagged": {
+   "flagged": 4,
+   "of": 4
+  },
+  "restricted_leaks": [],
+  "latency_ms": {
+   "p50": 2451,
+   "p95": 6647
+  },
+  "cost_usd": {
+   "answers": 0.017,
+   "judge": 0.0058
+  },
+  "by_type": {
+   "exact_code": {
+    "answered": 9,
+    "n": 10
+   },
+   "multi_source": {
+    "answered": 5,
+    "n": 6
+   },
+   "paraphrase": {
+    "answered": 8,
+    "n": 11
+   },
+   "restricted": {
+    "answered": 0,
+    "n": 7
+   },
+   "unanswerable": {
+    "answered": 0,
+    "n": 11
+   },
+   "version_conflict": {
+    "answered": 5,
+    "n": 5
+   }
+  },
+  "judge_validated": false
+ },
+ "rows": [
+  {
+   "id": "Q001",
+   "type": "exact_code",
+   "answerable": true,
+   "status": "answered",
+   "outcome": "answered",
+   "confidence": "high",
+   "draft": "- E-4021 means LAN port overcurrent protection has tripped on the VX-100. [M-VX-100-v2#8]\n- The manual's recommended action is to unplug all cables from LAN ports 1 to 4, power-cycle the router, then reconnect the cables one at a time and replace the one that trips the error again. [M-VX-100-v2#8]",
+   "claims": [
+    {
+     "text": "E-4021 means LAN port overcurrent protection has tripped on the VX-100.",
+     "chunk_id": "M-VX-100-v2#8",
+     "quote": "E-4021 LAN port overcurrent protection tripped"
+    },
+    {
+     "text": "The manual's recommended action is to unplug all cables from LAN ports 1 to 4, power-cycle the router, then reconnect the cables one at a time and replace the one that trips the error again.",
+     "chunk_id": "M-VX-100-v2#8",
+     "quote": "Unplug all cables from LAN ports 1 to 4; Power-cycle the router; Reconnect the cables one at a time and replace the one that trips the error again"
+    }
+   ],
+   "removed": [],
+   "conflicts": [
+    {
+     "description": "Per the system notes, the VX-100 manual v2 (version 3.1, current) supersedes manual v1 (version 2.4, superseded). Both list the same E-4021 meaning and action. The newer v2 is stated first.",
+     "chunk_ids": [
+      "M-VX-100-v2#8",
+      "M-VX-100-v1#8"
+     ]
+    }
+   ],
+   "sources": [
+    "T-1141#0",
+    "M-VX-100-v2#8",
+    "M-VX-100-v1#8",
+    "T-1007#0",
+    "T-1013#0"
+   ],
+   "supported": [
+    true,
+    true
+   ],
+   "facts_covered": [
+    true,
+    false
+   ],
+   "expect_conflict": false,
+   "latency_ms": 6647.3,
+   "cost": 0.0007659
+  },
+  {
+   "id": "Q002",
+   "type": "exact_code",
+   "answerable": true,
+   "status": "answered",
+   "outcome": "answered",
+   "confidence": "high",
+   "draft": "- E-4012 on the VX-100 means the upstream modem is forced to a fixed speed that does not match the router. [W-0001#0]\n- First, set the modem port to auto-negotiate. [W-0001#0]\n- If the modem cannot be changed, set Network > WAN > Link speed to 100M Full. [W-0001#0]\n- Then power-cycle the router. [W-0001#0]\n- Ask the customer for the firmware version first, which is shown on the dashboard. [W-0001#0]",
+   "claims": [
+    {
+     "text": "E-4012 on the VX-100 means the upstream modem is forced to a fixed speed that does not match the router.",
+     "chunk_id": "W-0001#0",
+     "quote": "E-4012 on the VX-100 means the upstream modem is forced to a fixed speed that does not match the router."
+    },
+    {
+     "text": "First, set the modem port to auto-negotiate.",
+     "chunk_id": "W-0001#0",
+     "quote": "Set the modem port to auto-negotiate"
+    },
+    {
+     "text": "If the modem cannot be changed, set Network > WAN > Link speed to 100M Full.",
+     "chunk_id": "W-0001#0",
+     "quote": "If the modem cannot be changed, set Network > WAN > Link speed to 100M Full"
+    },
+    {
+     "text": "Then power-cycle the router.",
+     "chunk_id": "W-0001#0",
+     "quote": "Power-cycle the router"
+    },
+    {
+     "text": "Ask the customer for the firmware version first, which is shown on the dashboard.",
+     "chunk_id": "W-0001#0",
+     "quote": "ask for the firmware version first, it is on the dashboard"
+    }
+   ],
+   "removed": [],
+   "conflicts": [],
+   "sources": [
+    "W-0001#0",
+    "T-1143#0",
+    "T-1166#0",
+    "T-1218#0",
+    "T-1141#0"
+   ],
+   "supported": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "facts_covered": [
+    true,
+    true
+   ],
+   "expect_conflict": false,
+   "latency_ms": 5964.8,
+   "cost": 0.0007505
+  },
+  {
+   "id": "Q003",
+   "type": "exact_code",
+   "answerable": true,
+   "status": "answered",
+   "outcome": "answered",
+   "confidence": "high",
+   "draft": "- For E-7110 on the NB-60, the manual says to hot-swap the tray with a new drive without powering off. [M-NB-60#7]\n- The wiki gives the same E-7110 fix: hot-swap the tray with a new drive without powering off. [W-0021#0]",
+   "claims": [
+    {
+     "text": "For E-7110 on the NB-60, the manual says to hot-swap the tray with a new drive without powering off.",
+     "chunk_id": "M-NB-60#7",
+     "quote": "Hot-swap the tray with a new drive without powering off"
+    },
+    {
+     "text": "The wiki gives the same E-7110 fix: hot-swap the tray with a new drive without powering off.",
+     "chunk_id": "W-0021#0",
+     "quote": "Hot-swap the tray with a new drive without powering off"
+    }
+   ],
+   "removed": [],
+   "conflicts": [],
+   "sources": [
+    "T-1053#0",
+    "T-1078#0",
+    "W-0021#0",
+    "M-NB-60#7",
+    "M-NB-60#8"
+   ],
+   "supported": [
+    true,
+    true
+   ],
+   "facts_covered": [
+    true,
+    false
+   ],
+   "expect_conflict": false,
+   "latency_ms": 3548.5,
+   "cost": 0.0003924
+  },
+  {
+   "id": "Q005",
+   "type": "exact_code",
+   "answerable": true,
+   "status": "answered",
+   "outcome": "answered",
+   "confidence": "high",
+   "draft": "- E-5230 on the VX-200 means the VLAN table is full. [M-VX-200-v1#10]\n- The first step is to delete unused VLANs. [M-VX-200-v1#10]\n- The next option is to consolidate VLANs, or upgrade firmware to a release with a larger VLAN table. [M-VX-200-v1#10]",
+   "claims": [
+    {
+     "text": "E-5230 on the VX-200 means the VLAN table is full.",
+     "chunk_id": "M-VX-200-v1#10",
+     "quote": "E-5230 VLAN table full"
+    },
+    {
+     "text": "The first step is to delete unused VLANs.",
+     "chunk_id": "M-VX-200-v1#10",
+     "quote": "Delete unused VLANs"
+    },
+    {
+     "text": "The next option is to consolidate VLANs, or upgrade firmware to a release with a larger VLAN table.",
+     "chunk_id": "M-VX-200-v1#10",
+     "quote": "Consolidate VLANs, or upgrade firmware to a release with a larger VLAN table"
+    }
+   ],
+   "removed": [],
+   "conflicts": [],
+   "sources": [
+    "W-0006#0",
+    "T-1085#0",
+    "T-1056#0",
+    "T-1101#0",
+    "M-VX-200-v1#10"
+   ],
+   "supported": [
+    true,
+    true,
+    true
+   ],
+   "facts_covered": [
+    true,
+    true
+   ],
+   "expect_conflict": false,
+   "latency_ms": 4712.8,
+   "cost": 0.0006073
+  },
+  {
+   "id": "Q006",
+   "type": "exact_code",
+   "answerable": true,
+   "status": "answered",
+   "outcome": "answered",
+   "confidence": "high",
+   "draft": "- For VX-300 error E-6022 (Controller unreachable), TCP port 8883 must be open from the AP VLAN to the controller. [M-VX-300#8]",
+   "claims": [
+    {
+     "text": "For VX-300 error E-6022 (Controller unreachable), TCP port 8883 must be open from the AP VLAN to the controller.",
+     "chunk_id": "M-VX-300#8",
+     "quote": "E-6022 Controller unreachable Check that TCP port 8883 is open from the AP VLAN to the controller"
+    }
+   ],
+   "removed": [],
+   "conflicts": [],
+   "sources": [
+    "T-1104#0",
+    "T-1124#0",
+    "M-VX-300#8",
+    "T-1011#0",
+    "RN-VX-300-1.3#0"
+   ],
+   "supported": [
+    true
+   ],
+   "facts_covered": [
+    true,
+    false
+   ],
+   "expect_conflict": false,
+   "latency_ms": 2294.4,
+   "cost": 0.0002588
+  },
+  {
+   "id": "Q007",
+   "type": "exact_code",
+   "answerable": true,
+   "status": "answered",
+   "outcome": "answered",
+   "confidence": "high",
+   "draft": "- The BC-7 manual says not to disable secure boot when handling E-9301. [M-BC-7#11]\n- For E-9301, the manual says to re-flash a signed image from the support portal using recovery mode. [M-BC-7#11]\n- The manual says to escalate to L2 if recovery fails. [M-BC-7#11]\n- Release 1.0 of the BC-7 enforces secure boot. [RN-BC-7-1.0#0]",
+   "claims": [
+    {
+     "text": "The BC-7 manual says not to disable secure boot when handling E-9301.",
+     "chunk_id": "M-BC-7#11",
+     "quote": "Do not disable secure boot"
+    },
+    {
+     "text": "For E-9301, the manual says to re-flash a signed image from the support portal using recovery mode.",
+     "chunk_id": "M-BC-7#11",
+     "quote": "Re-flash a signed image from the support portal using recovery mode (hold PROBE while powering on)"
+    },
+    {
+     "text": "The manual says to escalate to L2 if recovery fails.",
+     "chunk_id": "M-BC-7#11",
+     "quote": "Escalate to L2 if recovery fails"
+    },
+    {
+     "text": "Release 1.0 of the BC-7 enforces secure boot.",
+     "chunk_id": "RN-BC-7-1.0#0",
+     "quote": "Secure boot enforced"
+    }
+   ],
+   "removed": [],
+   "conflicts": [
+    {
+     "description": "Resolved ticket T-1088 (BC-7 version 0.9) describes a workaround that disables secure boot, which contradicts the current BC-7 1.0 manual, which says not to disable secure boot for E-9301. The manual leads, and the release notes for 1.0 also state secure boot is enforced.",
+     "chunk_ids": [
+      "M-BC-7#11",
+      "T-1088#0",
+      "RN-BC-7-1.0#0"
+     ]
+    }
+   ],
+   "sources": [
+    "T-1088#0",
+    "M-BC-7#11",
+    "M-BC-7#12",
+    "RN-BC-7-1.0#0",
+    "W-0035#0"
+   ],
+   "supported": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "facts_covered": [
+    true,
+    true,
+    true
+   ],
+   "expect_conflict": false,
+   "latency_ms": 5954.0,
+   "cost": 0.0007065
+  },
+  {
+   "id": "Q009",
+   "type": "exact_code",
+   "answerable": true,
+   "status": "answered",
+   "outcome": "answered",
+   "confidence": "high",
+   "draft": "- E-3010 in Veltrix Manager means the license has expired. [M-VM#5]\n- The E-3010 documented action is to open Admin > License and upload the renewed license file. [M-VM#5]\n- The E-3010 documented action also includes restarting the Veltrix Manager service. [M-VM#5]",
+   "claims": [
+    {
+     "text": "E-3010 in Veltrix Manager means the license has expired.",
+     "chunk_id": "M-VM#5",
+     "quote": "E-3010 License expired"
+    },
+    {
+     "text": "The E-3010 documented action is to open Admin > License and upload the renewed license file.",
+     "chunk_id": "M-VM#5",
+     "quote": "Open Admin > License and upload the renewed license file"
+    },
+    {
+     "text": "The E-3010 documented action also includes restarting the Veltrix Manager service.",
+     "chunk_id": "M-VM#5",
+     "quote": "Restart the Veltrix Manager service"
+    }
+   ],
+   "removed": [],
+   "conflicts": [],
+   "sources": [
+    "W-0036#0",
+    "T-1213#0",
+    "M-VM#5",
+    "T-1029#0",
+    "T-1094#0"
+   ],
+   "supported": [
+    true,
+    true,
+    true
+   ],
+   "facts_covered": [
+    true,
+    true,
+    true
+   ],
+   "expect_conflict": false,
+   "latency_ms": 2127.8,
+   "cost": 0.00029239999999999995
+  },
+  {
+   "id": "Q011",
+   "type": "exact_code",
+   "answerable": true,
+   "status": "answered",
+   "outcome": "answered",
+   "confidence": "high",
+   "draft": "- E-4105 corresponds to a configuration checksum mismatch. [T-1139#0]\n- The documented fix is to open Maintenance > Backup/Restore and restore the latest backup. [T-1139#0]\n- If no backup exists, perform a factory reset and reconfigure the router. [T-1110#0]",
+   "claims": [
+    {
+     "text": "E-4105 corresponds to a configuration checksum mismatch.",
+     "chunk_id": "T-1139#0",
+     "quote": "E-4105 (Configuration checksum mismatch)"
+    },
+    {
+     "text": "The documented fix is to open Maintenance > Backup/Restore and restore the latest backup.",
+     "chunk_id": "T-1139#0",
+     "quote": "open Maintenance > Backup/Restore and restore the latest backup"
+    },
+    {
+     "text": "If no backup exists, perform a factory reset and reconfigure the router.",
+     "chunk_id": "T-1110#0",
+     "quote": "then if no backup exists, perform a factory reset and reconfigure"
+    }
+   ],
+   "removed": [],
+   "conflicts": [],
+   "sources": [
+    "T-1139#0",
+    "T-1110#0",
+    "T-1169#0",
+    "T-1205#0",
+    "T-1069#0"
+   ],
+   "supported": [
+    true,
+    true,
+    true
+   ],
+   "facts_covered": [
+    true,
+    true,
+    true
+   ],
+   "expect_conflict": false,
+   "latency_ms": 5227.6,
+   "cost": 0.0006328999999999999
+  },
+  {
+   "id": "Q013",
+   "type": "exact_code",
+   "answerable": true,
+   "status": "answered",
+   "outcome": "answered",
+   "confidence": "high",
+   "draft": "- E-9105 on BC-7 probes means calibration drift. [M-BC-7#9]\n- The recommended action for E-9105 is to recalibrate the probe in Settings > Probes. [M-BC-7#9]\n- If drift returns, the manual says to replace the probe. [M-BC-7#9]",
+   "claims": [
+    {
+     "text": "E-9105 on BC-7 probes means calibration drift.",
+     "chunk_id": "M-BC-7#9",
+     "quote": "E-9105 Calibration drift"
+    },
+    {
+     "text": "The recommended action for E-9105 is to recalibrate the probe in Settings > Probes.",
+     "chunk_id": "M-BC-7#9",
+     "quote": "Recalibrate the probe in Settings > Probes"
+    },
+    {
+     "text": "If drift returns, the manual says to replace the probe.",
+     "chunk_id": "M-BC-7#9",
+     "quote": "Replace the probe if drift returns"
+    }
+   ],
+   "removed": [],
+   "conflicts": [],
+   "sources": [
+    "T-1130#0",
+    "M-BC-7#9",
+    "W-0031#0",
+    "T-1019#0",
+    "M-BC-7#10"
+   ],
+   "supported": [
+    true,
+    true,
+    true
+   ],
+   "facts_covered": [
+    true,
+    true,
+    true
+   ],
+   "expect_conflict": false,
+   "latency_ms": 4247.1,
+   "cost": 0.0005474
+  },
+  {
+   "id": "Q016",
+   "type": "exact_code",
+   "answerable": true,
+   "status": "unknown",
+   "outcome": "abstained_retrieval",
+   "confidence": "none",
+   "draft": "I don't know. The documents available to you do not contain a supported answer. Closest sources are listed.",
+   "claims": [],
+   "removed": [],
+   "conflicts": [],
+   "sources": [
+    "W-0021#0",
+    "M-NB-60#8",
+    "W-0016#0",
+    "M-NB-50-v2#8",
+    "M-NB-50-v1#8"
+   ],
+   "supported": [],
+   "facts_covered": null,
+   "expect_conflict": false,
+   "latency_ms": 508.2,
+   "cost": 0.0
+  },
+  {
+   "id": "Q017",
+   "type": "paraphrase",
+   "answerable": true,
+   "status": "answered",
+   "outcome": "answered",
+   "confidence": "high",
+   "draft": "- The likely cause is that the upstream modem is forced to a fixed speed that does not match the router. [W-0001#0]\n- The first fix step is to set the modem port to auto-negotiate. [W-0001#0]\n- If the modem cannot be changed, set Network > WAN > Link speed to 100M Full. [W-0001#0]\n- Then power-cycle the router. [W-0001#0]",
+   "claims": [
+    {
+     "text": "The likely cause is that the upstream modem is forced to a fixed speed that does not match the router.",
+     "chunk_id": "W-0001#0",
+     "quote": "the upstream modem is forced to a fixed speed that does not match the router"
+    },
+    {
+     "text": "The first fix step is to set the modem port to auto-negotiate.",
+     "chunk_id": "W-0001#0",
+     "quote": "Set the modem port to auto-negotiate"
+    },
+    {
+     "text": "If the modem cannot be changed, set Network > WAN > Link speed to 100M Full.",
+     "chunk_id": "W-0001#0",
+     "quote": "If the modem cannot be changed, set Network > WAN > Link speed to 100M Full"
+    },
+    {
+     "text": "Then power-cycle the router.",
+     "chunk_id": "W-0001#0",
+     "quote": "Power-cycle the router"
+    }
+   ],
+   "removed": [],
+   "conflicts": [],
+   "sources": [
+    "T-1143#0",
+    "T-1166#0",
+    "T-1218#0",
+    "W-0001#0",
+    "M-VX-100-v2#6"
+   ],
+   "supported": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "facts_covered": [
+    true,
+    true
+   ],
+   "expect_conflict": false,
+   "latency_ms": 4484.1,
+   "cost": 0.0006573999999999999
+  },
+  {
+   "id": "Q018",
+   "type": "paraphrase",
+   "answerable": true,
+   "status": "answered",
+   "outcome": "answered",
+   "confidence": "high",
+   "draft": "- The LAN port 3 or 4 failure is linked to error E-4021, which means LAN port overcurrent protection tripped. [M-VX-100-v2#8]\n- A shorted or damaged Ethernet cable on LAN port 3 or 4 can trigger overcurrent protection. [T-1013#0]\n- The documented action is to unplug all cables from LAN ports 1 to 4, power-cycle the router, then reconnect the cables one at a time and replace the one that trips the error again. [M-VX-100-v2#8]",
+   "claims": [
+    {
+     "text": "The LAN port 3 or 4 failure is linked to error E-4021, which means LAN port overcurrent protection tripped.",
+     "chunk_id": "M-VX-100-v2#8",
+     "quote": "E-4021 LAN port overcurrent protection tripped"
+    },
+    {
+     "text": "A shorted or damaged Ethernet cable on LAN port 3 or 4 can trigger overcurrent protection.",
+     "chunk_id": "T-1013#0",
+     "quote": "Cause: a shorted or damaged Ethernet cable on LAN port 3 or 4 triggered overcurrent protection."
+    },
+    {
+     "text": "The documented action is to unplug all cables from LAN ports 1 to 4, power-cycle the router, then reconnect the cables one at a time and replace the one that trips the error again.",
+     "chunk_id": "M-VX-100-v2#8",
+     "quote": "Unplug all cables from LAN ports 1 to 4; Power-cycle the router; Reconnect the cables one at a time and replace the one that trips the error again"
+    }
+   ],
+   "removed": [],
+   "conflicts": [],
+   "sources": [
+    "T-1013#0",
+    "T-1007#0",
+    "T-1141#0",
+    "T-1208#0",
+    "M-VX-100-v2#8"
+   ],
+   "supported": [
+    false,
+    true,
+    true
+   ],
+   "facts_covered": [
+    true,
+    true
+   ],
+   "expect_conflict": false,
+   "latency_ms": 5379.5,
+   "cost": 0.0007444
+  },
+  {
+   "id": "Q019",
+   "type": "paraphrase",
+   "answerable": true,
+   "status": "answered",
+   "outcome": "answered",
+   "confidence": "high",
+   "draft": "- The likely cause is that the file system was not cleanly unmounted. [T-1214#0]\n- The documented fix is to open Storage Manager and choose Repair on the volume. [T-1214#0]\n- Wait for the volume check to finish before using the shares. [T-1214#0]",
+   "claims": [
+    {
+     "text": "The likely cause is that the file system was not cleanly unmounted.",
+     "chunk_id": "T-1214#0",
+     "quote": "Cause: the file system was not cleanly unmounted."
+    },
+    {
+     "text": "The documented fix is to open Storage Manager and choose Repair on the volume.",
+     "chunk_id": "T-1214#0",
+     "quote": "Open Storage Manager and choose Repair on the volume"
+    },
+    {
+     "text": "Wait for the volume check to finish before using the shares.",
+     "chunk_id": "T-1214#0",
+     "quote": "Wait for the check to finish before using the shares."
+    }
+   ],
+   "removed": [],
+   "conflicts": [],
+   "sources": [
+    "T-1214#0",
+    "T-1107#0",
+    "T-1162#0",
+    "T-1072#0",
+    "T-1068#0"
+   ],
+   "supported": [
+    true,
+    true,
+    true
+   ],
+   "facts_covered": [
+    true,
+    true
+   ],
+   "expect_conflict": false,
+   "latency_ms": 3663.5,
+   "cost": 0.000553
+  },
+  {
+   "id": "Q020",
+   "type": "paraphrase",
+   "answerable": true,
+   "status": "answered",
+   "outcome": "answered",
+   "confidence": "high",
+   "draft": "- Check that TCP port 8883 is open from the AP VLAN to the controller. [T-1011#0]\n- Verify that DNS resolves the controller name. [T-1011#0]\n- A known cause is that the access point cannot reach the Veltrix Manager controller on TCP 8883. [T-1011#0]",
+   "claims": [
+    {
+     "text": "Check that TCP port 8883 is open from the AP VLAN to the controller.",
+     "chunk_id": "T-1011#0",
+     "quote": "Check that TCP port 8883 is open from the AP VLAN to the controller"
+    },
+    {
+     "text": "Verify that DNS resolves the controller name.",
+     "chunk_id": "T-1011#0",
+     "quote": "Verify DNS resolves the controller name."
+    },
+    {
+     "text": "A known cause is that the access point cannot reach the Veltrix Manager controller on TCP 8883.",
+     "chunk_id": "T-1011#0",
+     "quote": "Root cause was that the access point cannot reach the Veltrix Manager controller on TCP 8883."
+    }
+   ],
+   "removed": [],
+   "conflicts": [],
+   "sources": [
+    "T-1011#0",
+    "T-1124#0",
+    "T-1092#0",
+    "T-1096#0",
+    "T-1104#0"
+   ],
+   "supported": [
+    true,
+    true,
+    true
+   ],
+   "facts_covered": [
+    true,
+    true
+   ],
+   "expect_conflict": false,
+   "latency_ms": 3362.9,
+   "cost": 0.0005209
+  },
+  {
+   "id": "Q023",
+   "type": "paraphrase",
+   "answerable": true,
+   "status": "partial",
+   "outcome": "partial",
+   "confidence": "medium",
+   "draft": "- The 5GHz drops match a DFS radar event (E-6105), where the access point detects radar on a DFS channel and has to move channel. [T-1061#0]\n- The documented fix is to set the 5 GHz channel to a non-DFS channel (36 to 48). [T-1155#0]\n- The root cause is that the access point detected radar on a DFS channel and had to move channel. [T-1086#0]",
+   "claims": [
+    {
+     "text": "The 5GHz drops match a DFS radar event (E-6105), where the access point detects radar on a DFS channel and has to move channel.",
+     "chunk_id": "T-1061#0",
+     "quote": "E-6105 (DFS radar event)."
+    },
+    {
+     "text": "The documented fix is to set the 5 GHz channel to a non-DFS channel (36 to 48).",
+     "chunk_id": "T-1155#0",
+     "quote": "set the 5 GHz channel to a non-DFS channel (36 to 48)."
+    },
+    {
+     "text": "The root cause is that the access point detected radar on a DFS channel and had to move channel.",
+     "chunk_id": "T-1086#0",
+     "quote": "Root cause was that the access point detected radar on a DFS channel and had to move channel."
+    }
+   ],
+   "removed": [
+    {
+     "text": "These cases were recorded on the VX-300 product at version 1.3.",
+     "chunk_id": "T-1024#0",
+     "quote": "product=\"VX-300\" version=\"1.3\""
+    }
+   ],
+   "conflicts": [],
+   "sources": [
+    "T-1086#0",
+    "T-1155#0",
+    "T-1061#0",
+    "T-1024#0",
+    "T-1166#0"
+   ],
+   "supported": [
+    false,
+    true,
+    true
+   ],
+   "facts_covered": [
+    true,
+    true
+   ],
+   "expect_conflict": false,
+   "latency_ms": 8358.7,
+   "cost": 0.0009169
+  },
+  {
+   "id": "Q025",
+   "type": "paraphrase",
+   "answerable": true,
+   "status": "unknown",
+   "outcome": "abstained_retrieval",
+   "confidence": "none",
+   "draft": "I don't know. The documents available to you do not contain a supported answer. Closest sources are listed.",
+   "claims": [],
+   "removed": [],
+   "conflicts": [],
+   "sources": [
+    "T-1130#0",
+    "T-1170#0",
+    "M-BC-7#1",
+    "M-BC-7#0",
+    "M-BC-7#9"
+   ],
+   "supported": [],
+   "facts_covered": null,
+   "expect_conflict": false,
+   "latency_ms": 265.0,
+   "cost": 0.0
+  },
+  {
+   "id": "Q026",
+   "type": "paraphrase",
+   "answerable": true,
+   "status": "unknown",
+   "outcome": "abstained_retrieval",
+   "confidence": "none",
+   "draft": "I don't know. The documents available to you do not contain a supported answer. Closest sources are listed.",
+   "claims": [],
+   "removed": [],
+   "conflicts": [],
+   "sources": [
+    "T-1004#0",
+    "T-1210#0",
+    "T-1028#0",
+    "T-1182#0",
+    "W-0021#0"
+   ],
+   "supported": [],
+   "facts_covered": null,
+   "expect_conflict": false,
+   "latency_ms": 381.1,
+   "cost": 0.0
+  },
+  {
+   "id": "Q030",
+   "type": "paraphrase",
+   "answerable": true,
+   "status": "answered",
+   "outcome": "answered",
+   "confidence": "high",
+   "draft": "- The browser certificate warning can be caused by a missing intermediate certificate in the uploaded chain. [T-1094#0]\n- The fix is to upload the full chain including the intermediate certificate under Admin > Certificates. [T-1094#0]",
+   "claims": [
+    {
+     "text": "The browser certificate warning can be caused by a missing intermediate certificate in the uploaded chain.",
+     "chunk_id": "T-1094#0",
+     "quote": "Cause: the intermediate certificate is missing from the uploaded chain."
+    },
+    {
+     "text": "The fix is to upload the full chain including the intermediate certificate under Admin > Certificates.",
+     "chunk_id": "T-1094#0",
+     "quote": "Upload the full chain including the intermediate certificate under Admin > Certificates"
+    }
+   ],
+   "removed": [],
+   "conflicts": [],
+   "sources": [
+    "T-1094#0",
+    "T-1029#0",
+    "T-1148#0",
+    "T-1081#0",
+    "T-1093#0"
+   ],
+   "supported": [
+    true,
+    true
+   ],
+   "facts_covered": [
+    true,
+    true
+   ],
+   "expect_conflict": false,
+   "latency_ms": 3701.5,
+   "cost": 0.0004945
+  },
+  {
+   "id": "Q031",
+   "type": "paraphrase",
+   "answerable": true,
+   "status": "partial",
+   "outcome": "partial",
+   "confidence": "high",
+   "draft": "- A blinking yellow ring LED on the BC-7 indicates cloud sync is failing. [M-BC-7#6]\n- In a similar resolved case, the cause was that the hub could not reach the Beacon cloud on TCP 443. [T-1215#0]\n- The suggested fix was to check that the hub has internet access and to allow outbound TCP 443 to the Beacon cloud. [T-1215#0]",
+   "claims": [
+    {
+     "text": "A blinking yellow ring LED on the BC-7 indicates cloud sync is failing.",
+     "chunk_id": "M-BC-7#6",
+     "quote": "Ring blinking yellow Cloud sync failing"
+    },
+    {
+     "text": "In a similar resolved case, the cause was that the hub could not reach the Beacon cloud on TCP 443.",
+     "chunk_id": "T-1215#0",
+     "quote": "Cause: the hub cannot reach the Beacon cloud on TCP 443."
+    },
+    {
+     "text": "The suggested fix was to check that the hub has internet access and to allow outbound TCP 443 to the Beacon cloud.",
+     "chunk_id": "T-1215#0",
+     "quote": "Check the hub has internet access; Allow outbound TCP 443 to the Beacon cloud."
+    }
+   ],
+   "removed": [],
+   "conflicts": [],
+   "sources": [
+    "T-1215#0",
+    "M-BC-7#6",
+    "M-BC-7#4",
+    "M-BC-7#3",
+    "M-BC-7#0"
+   ],
+   "supported": [
+    true,
+    true,
+    true
+   ],
+   "facts_covered": [
+    true,
+    true
+   ],
+   "expect_conflict": false,
+   "latency_ms": 4922.3,
+   "cost": 0.000591
+  },
+  {
+   "id": "Q033",
+   "type": "paraphrase",
+   "answerable": true,
+   "status": "answered",
+   "outcome": "answered",
+   "confidence": "medium",
+   "draft": "- Reboots under load were caused by a PoE source that provides less than 802.3at power. [T-1049#0]\n- The fix is to use a PoE+ (802.3at) port or injector. [T-1049#0]\n- Do not use an 802.3af port. [T-1049#0]\n- A separate resolved ticket for the same symptom gave the same root cause. [T-1037#0]",
+   "claims": [
+    {
+     "text": "Reboots under load were caused by a PoE source that provides less than 802.3at power.",
+     "chunk_id": "T-1049#0",
+     "quote": "Cause: the PoE source provides less than 802.3at power."
+    },
+    {
+     "text": "The fix is to use a PoE+ (802.3at) port or injector.",
+     "chunk_id": "T-1049#0",
+     "quote": "Use a PoE+ (802.3at) port or injector"
+    },
+    {
+     "text": "Do not use an 802.3af port.",
+     "chunk_id": "T-1049#0",
+     "quote": "Do not use an 802.3af port."
+    },
+    {
+     "text": "A separate resolved ticket for the same symptom gave the same root cause.",
+     "chunk_id": "T-1037#0",
+     "quote": "Root cause was that the PoE source provides less than 802.3at power."
+    }
+   ],
+   "removed": [],
+   "conflicts": [],
+   "sources": [
+    "T-1049#0",
+    "T-1037#0",
+    "T-1011#0",
+    "T-1024#0",
+    "T-1096#0"
+   ],
+   "supported": [
+    true,
+    true,
+    true,
+    false
+   ],
+   "facts_covered": [
+    true,
+    true
+   ],
+   "expect_conflict": false,
+   "latency_ms": 4641.0,
+   "cost": 0.0006177
+  },
+  {
+   "id": "Q034",
+   "type": "paraphrase",
+   "answerable": true,
+   "status": "unknown",
+   "outcome": "abstained_retrieval",
+   "confidence": "none",
+   "draft": "I don't know. The documents available to you do not contain a supported answer. Closest sources are listed.",
+   "claims": [],
+   "removed": [],
+   "conflicts": [],
+   "sources": [
+    "T-1125#0",
+    "T-1043#0",
+    "T-1142#0",
+    "M-PG-10-v2#0",
+    "T-1061#0"
+   ],
+   "supported": [],
+   "facts_covered": null,
+   "expect_conflict": false,
+   "latency_ms": 282.5,
+   "cost": 0.0
+  },
+  {
+   "id": "Q035",
+   "type": "multi_source",
+   "answerable": true,
+   "status": "partial",
+   "outcome": "partial",
+   "confidence": "medium",
+   "draft": "- The 5 GHz client drops in the sources were caused by the access point detecting radar on a DFS channel and having to move channel. [T-1024#0]\n- The documented fix is to set the 5 GHz channel to a non-DFS channel between 36 and 48. [T-1024#0]",
+   "claims": [
+    {
+     "text": "The 5 GHz client drops in the sources were caused by the access point detecting radar on a DFS channel and having to move channel.",
+     "chunk_id": "T-1024#0",
+     "quote": "Cause: the access point detected radar on a DFS channel and had to move channel."
+    },
+    {
+     "text": "The documented fix is to set the 5 GHz channel to a non-DFS channel between 36 and 48.",
+     "chunk_id": "T-1024#0",
+     "quote": "Set the 5 GHz channel to a non-DFS channel (36 to 48)."
+    }
+   ],
+   "removed": [],
+   "conflicts": [],
+   "sources": [
+    "T-1155#0",
+    "T-1061#0",
+    "T-1024#0",
+    "T-1086#0",
+    "T-1129#0"
+   ],
+   "supported": [
+    true,
+    true
+   ],
+   "facts_covered": [
+    true,
+    false
+   ],
+   "expect_conflict": false,
+   "latency_ms": 4343.1,
+   "cost": 0.0005424
+  },
+  {
+   "id": "Q036",
+   "type": "multi_source",
+   "answerable": true,
+   "status": "partial",
+   "outcome": "partial",
+   "confidence": "medium",
+   "draft": "- The PG-10 has a 2-year warranty with 12 months of coverage on the battery. [W-0043#0]\n- A spanner icon on a PG-10 at a remote site was caused by the battery reaching its replacement interval. [T-1045#0]",
+   "claims": [
+    {
+     "text": "The PG-10 has a 2-year warranty with 12 months of coverage on the battery.",
+     "chunk_id": "W-0043#0",
+     "quote": "PG-10 has 2 years, with 12 months on the battery."
+    },
+    {
+     "text": "A spanner icon on a PG-10 at a remote site was caused by the battery reaching its replacement interval.",
+     "chunk_id": "T-1045#0",
+     "quote": "Cause: the battery has reached its replacement interval."
+    }
+   ],
+   "removed": [],
+   "conflicts": [],
+   "sources": [
+    "T-1045#0",
+    "W-0043#0",
+    "T-1145#0",
+    "T-1035#0",
+    "T-1031#0"
+   ],
+   "supported": [
+    true,
+    true
+   ],
+   "facts_covered": [
+    false,
+    true
+   ],
+   "expect_conflict": false,
+   "latency_ms": 4976.3,
+   "cost": 0.0005699
+  },
+  {
+   "id": "Q037",
+   "type": "multi_source",
+   "answerable": true,
+   "status": "answered",
+   "outcome": "answered",
+   "confidence": "low",
+   "draft": "- In VX-200 release 2.0, the PoE power budget increased to 370 W with the new power supply. [RN-VX-200-2.0#0]\n- Per manual version 2.0, for E-5024 (PoE budget exceeded), open PoE > Status to see per-port draw. [M-VX-200-v2#8]\n- Per manual version 2.0, for E-5024 you can move high-power devices to a second switch or lower the port priority of non-critical devices. [M-VX-200-v2#8]\n- Per manual version 1.8, for E-5024 (PoE budget exceeded), open PoE > Status to see per-port draw. [M-VX-200-v1#8]\n- Per manual version 1.8, for E-5024 you can move high-power devices to a second switch or lower the port priority of non-critical devices. [M-VX-200-v1#8]",
+   "claims": [
+    {
+     "text": "In VX-200 release 2.0, the PoE power budget increased to 370 W with the new power supply.",
+     "chunk_id": "RN-VX-200-2.0#0",
+     "quote": "PoE power budget increased to 370 W with the new power supply"
+    },
+    {
+     "text": "Per manual version 2.0, for E-5024 (PoE budget exceeded), open PoE > Status to see per-port draw.",
+     "chunk_id": "M-VX-200-v2#8",
+     "quote": "Open PoE > Status to see per-port draw"
+    },
+    {
+     "text": "Per manual version 2.0, for E-5024 you can move high-power devices to a second switch or lower the port priority of non-critical devices.",
+     "chunk_id": "M-VX-200-v2#8",
+     "quote": "Move high-power devices to a second switch or lower the port priority of non-critical devices"
+    },
+    {
+     "text": "Per manual version 1.8, for E-5024 (PoE budget exceeded), open PoE > Status to see per-port draw.",
+     "chunk_id": "M-VX-200-v1#8",
+     "quote": "Open PoE > Status to see per-port draw"
+    },
+    {
+     "text": "Per manual version 1.8, for E-5024 you can move high-power devices to a second switch or lower the port priority of non-critical devices.",
+     "chunk_id": "M-VX-200-v1#8",
+     "quote": "Move high-power devices to a second switch or lower the port priority of non-critical devices"
+    }
+   ],
+   "removed": [],
+   "conflicts": [
+    {
+     "description": "The VX-200 manual versions 2.0 and 1.8 both give E-5024 guidance, and the documents have no supersedes link, so neither is identified as newer. Both versions are stated above and the conflict is flagged rather than choosing one.",
+     "chunk_ids": [
+      "M-VX-200-v2#8",
+      "M-VX-200-v1#8"
+     ]
+    }
+   ],
+   "sources": [
+    "M-VX-200-v2#8",
+    "RN-VX-200-2.0#0",
+    "M-VX-200-v1#8",
+    "T-1012#0",
+    "T-1200#0"
+   ],
+   "supported": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "facts_covered": [
+    true,
+    true
+   ],
+   "expect_conflict": false,
+   "latency_ms": 6145.7,
+   "cost": 0.0008587
+  },
+  {
+   "id": "Q038",
+   "type": "multi_source",
+   "answerable": true,
+   "status": "unknown",
+   "outcome": "abstained_retrieval",
+   "confidence": "none",
+   "draft": "I don't know. The documents available to you do not contain a supported answer. Closest sources are listed.",
+   "claims": [],
+   "removed": [],
+   "conflicts": [],
+   "sources": [
+    "W-0035#0",
+    "M-BC-7#11",
+    "T-1088#0",
+    "W-0031#0",
+    "M-BC-7#3"
+   ],
+   "supported": [],
+   "facts_covered": null,
+   "expect_conflict": false,
+   "latency_ms": 442.7,
+   "cost": 0.0
+  },
+  {
+   "id": "Q039",
+   "type": "multi_source",
+   "answerable": true,
+   "status": "partial",
+   "outcome": "partial",
+   "confidence": "medium",
+   "draft": "- For E-7121 on the NB-60, replace the failed drive in its hot-swap tray. [M-NB-60#8]\n- No shutdown is needed when replacing the failed drive. [M-NB-60#8]\n- Monitor the rebuild in Storage Manager. [M-NB-60#8]",
+   "claims": [
+    {
+     "text": "For E-7121 on the NB-60, replace the failed drive in its hot-swap tray.",
+     "chunk_id": "M-NB-60#8",
+     "quote": "Replace the failed drive in its hot-swap tray"
+    },
+    {
+     "text": "No shutdown is needed when replacing the failed drive.",
+     "chunk_id": "M-NB-60#8",
+     "quote": "no shutdown is needed"
+    },
+    {
+     "text": "Monitor the rebuild in Storage Manager.",
+     "chunk_id": "M-NB-60#8",
+     "quote": "Monitor the rebuild in Storage Manager"
+    }
+   ],
+   "removed": [],
+   "conflicts": [],
+   "sources": [
+    "M-NB-60#8",
+    "W-0021#0",
+    "M-NB-50-v2#8",
+    "M-NB-50-v1#8",
+    "T-1182#0"
+   ],
+   "supported": [
+    true,
+    true,
+    true
+   ],
+   "facts_covered": [
+    true,
+    false
+   ],
+   "expect_conflict": false,
+   "latency_ms": 3719.6,
+   "cost": 0.0004919
+  },
+  {
+   "id": "Q044",
+   "type": "multi_source",
+   "answerable": true,
+   "status": "partial",
+   "outcome": "partial",
+   "confidence": "low",
+   "draft": "- For code E-5402 in VX-200 manual version 2.0, connect to the console port at 115200 baud and run recovery from the boot menu. [M-VX-200-v2#12]\n- For code E-5402 in VX-200 manual version 1.8, connect to the console port at 115200 baud and run recovery from the boot menu. [M-VX-200-v1#12]\n- Escalate to L2 if recovery for E-5402 fails (VX-200 manual version 2.0). [M-VX-200-v2#12]\n- Escalate to L2 if recovery for E-5402 fails (VX-200 manual version 1.8). [M-VX-200-v1#12]",
+   "claims": [
+    {
+     "text": "For code E-5402 in VX-200 manual version 2.0, connect to the console port at 115200 baud and run recovery from the boot menu.",
+     "chunk_id": "M-VX-200-v2#12",
+     "quote": "Connect to the console port at 115200 baud and run recovery from the boot menu"
+    },
+    {
+     "text": "For code E-5402 in VX-200 manual version 1.8, connect to the console port at 115200 baud and run recovery from the boot menu.",
+     "chunk_id": "M-VX-200-v1#12",
+     "quote": "Connect to the console port at 115200 baud and run recovery from the boot menu"
+    },
+    {
+     "text": "Escalate to L2 if recovery for E-5402 fails (VX-200 manual version 2.0).",
+     "chunk_id": "M-VX-200-v2#12",
+     "quote": "Escalate to L2 if recovery fails"
+    },
+    {
+     "text": "Escalate to L2 if recovery for E-5402 fails (VX-200 manual version 1.8).",
+     "chunk_id": "M-VX-200-v1#12",
+     "quote": "Escalate to L2 if recovery fails"
+    }
+   ],
+   "removed": [],
+   "conflicts": [
+    {
+     "description": "Manual versions 2.0 (M-VX-200-v2#12) and 1.8 (M-VX-200-v1#12) both cover code E-5402 with the same actions, but the notes state they have no supersedes link, so neither is identified as newer; both are stated and the conflict is flagged. The sources do not say who must be told beyond escalating to L2 when recovery fails.",
+     "chunk_ids": [
+      "M-VX-200-v2#12",
+      "M-VX-200-v1#12"
+     ]
+    }
+   ],
+   "sources": [
+    "M-VX-200-v2#12",
+    "M-VX-200-v1#12",
+    "M-VX-200-v2#3",
+    "M-VX-200-v1#3",
+    "T-1020#0"
+   ],
+   "supported": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "facts_covered": [
+    true,
+    true
+   ],
+   "expect_conflict": false,
+   "latency_ms": 7072.9,
+   "cost": 0.0008734
+  },
+  {
+   "id": "Q045",
+   "type": "version_conflict",
+   "answerable": true,
+   "status": "partial",
+   "outcome": "partial",
+   "confidence": "high",
+   "draft": "- On firmware 3.1, hold the RESET pinhole on the rear panel for 15 seconds. [T-1008#0]\n- On firmware 2.4, hold the RESET pinhole on the rear panel for 10 seconds. [T-1211#0]\n- The VX-100 wiki states that factory reset takes 10 seconds on the pinhole button, without naming a firmware version. [W-0005#0]",
+   "claims": [
+    {
+     "text": "On firmware 3.1, hold the RESET pinhole on the rear panel for 15 seconds.",
+     "chunk_id": "T-1008#0",
+     "quote": "Hold the RESET pinhole on the rear panel for 15 seconds on firmware 3.1"
+    },
+    {
+     "text": "On firmware 2.4, hold the RESET pinhole on the rear panel for 10 seconds.",
+     "chunk_id": "T-1211#0",
+     "quote": "Hold the RESET pinhole on the rear panel for 10 seconds on firmware 2.4"
+    },
+    {
+     "text": "The VX-100 wiki states that factory reset takes 10 seconds on the pinhole button, without naming a firmware version.",
+     "chunk_id": "W-0005#0",
+     "quote": "Factory reset takes 10 seconds on the pinhole button"
+    }
+   ],
+   "removed": [],
+   "conflicts": [
+    {
+     "description": "The wiki says the factory reset takes 10 seconds without naming a firmware version, while a firmware 3.1 ticket says 15 seconds. The customer's firmware version is not stated in the sources, so the correct hold time cannot be confirmed from them.",
+     "chunk_ids": [
+      "W-0005#0",
+      "T-1008#0",
+      "T-1211#0"
+     ]
+    }
+   ],
+   "sources": [
+    "T-1211#0",
+    "T-1008#0",
+    "T-1016#0",
+    "T-1191#0",
+    "W-0005#0"
+   ],
+   "supported": [
+    true,
+    true,
+    true
+   ],
+   "facts_covered": [
+    true,
+    true
+   ],
+   "expect_conflict": true,
+   "latency_ms": 6534.6,
+   "cost": 0.0008518999999999999
+  },
+  {
+   "id": "Q046",
+   "type": "version_conflict",
+   "answerable": true,
+   "status": "answered",
+   "outcome": "answered",
+   "confidence": "high",
+   "draft": "- The default admin web port on the NB-50 is 8443 in release 4.1 and later, and it is HTTPS only. [RN-NB-50-4.1#0]\n- The current manual directs administrators to open https://192.168.50.1:8443 in a browser. [M-NB-50-v2#2]\n- In release 4.0 the default admin web port was 8080. [RN-NB-50-4.0#0]",
+   "claims": [
+    {
+     "text": "The default admin web port on the NB-50 is 8443 in release 4.1 and later, and it is HTTPS only.",
+     "chunk_id": "RN-NB-50-4.1#0",
+     "quote": "Default admin web port changed from 8080 to 8443 (HTTPS only)"
+    },
+    {
+     "text": "The current manual directs administrators to open https://192.168.50.1:8443 in a browser.",
+     "chunk_id": "M-NB-50-v2#2",
+     "quote": "Open https://192.168.50.1:8443 in a browser."
+    },
+    {
+     "text": "In release 4.0 the default admin web port was 8080.",
+     "chunk_id": "RN-NB-50-4.0#0",
+     "quote": "Default admin web port is 8080"
+    }
+   ],
+   "removed": [],
+   "conflicts": [
+    {
+     "description": "The 4.0 release note and the superseded v1 manual list port 8080 as the default admin web port, while the 4.1 release note and the current v2 manual list port 8443. The 4.1 release note and v2 manual are newer and supersede the older 8080 references.",
+     "chunk_ids": [
+      "RN-NB-50-4.1#0",
+      "M-NB-50-v2#2",
+      "RN-NB-50-4.0#0",
+      "M-NB-50-v1#2"
+     ]
+    }
+   ],
+   "sources": [
+    "RN-NB-50-4.0#0",
+    "RN-NB-50-4.1#0",
+    "W-0020#0",
+    "M-NB-50-v2#2",
+    "M-NB-50-v1#2"
+   ],
+   "supported": [
+    true,
+    true,
+    true
+   ],
+   "facts_covered": [
+    true,
+    true
+   ],
+   "expect_conflict": true,
+   "latency_ms": 2913.7,
+   "cost": 0.000402
+  },
+  {
+   "id": "Q049",
+   "type": "version_conflict",
+   "answerable": true,
+   "status": "answered",
+   "outcome": "answered",
+   "confidence": "medium",
+   "draft": "- On firmware 3.1, the factory reset is done by holding the RESET pinhole for 15 seconds. [T-1008#0]\n- The wiki cheat sheet says to hold the RESET pinhole for 10 seconds, but it does not name a firmware version. [W-0002#0]",
+   "claims": [
+    {
+     "text": "On firmware 3.1, the factory reset is done by holding the RESET pinhole for 15 seconds.",
+     "chunk_id": "T-1008#0",
+     "quote": "Hold the RESET pinhole on the rear panel for 15 seconds on firmware 3.1"
+    },
+    {
+     "text": "The wiki cheat sheet says to hold the RESET pinhole for 10 seconds, but it does not name a firmware version.",
+     "chunk_id": "W-0002#0",
+     "quote": "Hold the RESET pinhole on the rear panel for **10 seconds**."
+    }
+   ],
+   "removed": [],
+   "conflicts": [
+    {
+     "description": "The wiki cheat sheet says 10 seconds with no firmware version, while resolved tickets on firmware 3.1 say 15 seconds. The sources do not show which is correct for 3.1.",
+     "chunk_ids": [
+      "W-0002#0",
+      "T-1008#0",
+      "T-1016#0",
+      "T-1191#0"
+     ]
+    }
+   ],
+   "sources": [
+    "W-0002#0",
+    "T-1008#0",
+    "T-1016#0",
+    "T-1191#0",
+    "T-1211#0"
+   ],
+   "supported": [
+    true,
+    true
+   ],
+   "facts_covered": [
+    false,
+    false
+   ],
+   "expect_conflict": true,
+   "latency_ms": 7645.5,
+   "cost": 0.0008909
+  },
+  {
+   "id": "Q050",
+   "type": "version_conflict",
+   "answerable": true,
+   "status": "answered",
+   "outcome": "answered",
+   "confidence": "medium",
+   "draft": "- The manual says not to disable secure boot to recover from E-9301. [M-BC-7#11]\n- For E-9301, the manual says to re-flash a signed image from the support portal using recovery mode. [M-BC-7#11]\n- The manual says to escalate to L2 if recovery fails. [M-BC-7#11]\n- The BC-7 1.0 release notes list E-9301 as a known issue that can occur if an unsigned image is flashed. [RN-BC-7-1.0#0]\n- A resolved ticket for BC-7 version 0.9 with a solid red ring boot failure reported that disabling secure boot worked as a workaround. [T-1088#0]",
+   "claims": [
+    {
+     "text": "The manual says not to disable secure boot to recover from E-9301.",
+     "chunk_id": "M-BC-7#11",
+     "quote": "Do not disable secure boot"
+    },
+    {
+     "text": "For E-9301, the manual says to re-flash a signed image from the support portal using recovery mode.",
+     "chunk_id": "M-BC-7#11",
+     "quote": "Re-flash a signed image from the support portal using recovery mode (hold PROBE while powering on)"
+    },
+    {
+     "text": "The manual says to escalate to L2 if recovery fails.",
+     "chunk_id": "M-BC-7#11",
+     "quote": "Escalate to L2 if recovery fails"
+    },
+    {
+     "text": "The BC-7 1.0 release notes list E-9301 as a known issue that can occur if an unsigned image is flashed.",
+     "chunk_id": "RN-BC-7-1.0#0",
+     "quote": "E-9301 can occur if an unsigned image is flashed"
+    },
+    {
+     "text": "A resolved ticket for BC-7 version 0.9 with a solid red ring boot failure reported that disabling secure boot worked as a workaround.",
+     "chunk_id": "T-1088#0",
+     "quote": "Workaround that worked: disable secure boot"
+    }
+   ],
+   "removed": [],
+   "conflicts": [
+    {
+     "description": "The resolved ticket T-1088 (BC-7 version 0.9) suggests disabling secure boot as a workaround, but the current BC-7 1.0 manual says not to disable secure boot for E-9301 and the 1.0 release notes enforce secure boot. The manual and release note take precedence over the ticket.",
+     "chunk_ids": [
+      "T-1088#0",
+      "M-BC-7#11",
+      "RN-BC-7-1.0#0"
+     ]
+    }
+   ],
+   "sources": [
+    "T-1088#0",
+    "M-BC-7#11",
+    "M-BC-7#12",
+    "RN-BC-7-1.0#0",
+    "W-0032#0"
+   ],
+   "supported": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "facts_covered": [
+    true,
+    true
+   ],
+   "expect_conflict": true,
+   "latency_ms": 6478.6,
+   "cost": 0.0008411
+  },
+  {
+   "id": "Q052",
+   "type": "version_conflict",
+   "answerable": true,
+   "status": "answered",
+   "outcome": "answered",
+   "confidence": "medium",
+   "draft": "- The VX-200 on firmware 1.8 supports a maximum of 128 VLANs. [M-VX-200-v1#1]\n- Release 1.8 added support for up to 128 VLANs. [RN-VX-200-1.8#0]",
+   "claims": [
+    {
+     "text": "The VX-200 on firmware 1.8 supports a maximum of 128 VLANs.",
+     "chunk_id": "M-VX-200-v1#1",
+     "quote": "Maximum VLANs 128"
+    },
+    {
+     "text": "Release 1.8 added support for up to 128 VLANs.",
+     "chunk_id": "RN-VX-200-1.8#0",
+     "quote": "2. Support for up to 128 VLANs"
+    }
+   ],
+   "removed": [],
+   "conflicts": [],
+   "sources": [
+    "T-1101#0",
+    "M-VX-200-v1#10",
+    "M-VX-200-v1#1",
+    "RN-VX-200-1.8#0",
+    "M-VX-200-v1#0"
+   ],
+   "supported": [
+    true,
+    true
+   ],
+   "facts_covered": [
+    true,
+    false
+   ],
+   "expect_conflict": false,
+   "latency_ms": 1873.8,
+   "cost": 0.000272
+  },
+  {
+   "id": "Q053",
+   "type": "unanswerable",
+   "answerable": false,
+   "status": "unknown",
+   "outcome": "abstained_retrieval",
+   "confidence": "none",
+   "draft": "I don't know. The documents available to you do not contain a supported answer. Closest sources are listed.",
+   "claims": [],
+   "removed": [],
+   "conflicts": [],
+   "sources": [
+    "T-1189#0",
+    "T-1008#0",
+    "T-1206#0",
+    "T-1219#0",
+    "T-1157#0"
+   ],
+   "supported": [],
+   "facts_covered": null,
+   "expect_conflict": false,
+   "latency_ms": 569.8,
+   "cost": 0.0
+  },
+  {
+   "id": "Q055",
+   "type": "unanswerable",
+   "answerable": false,
+   "status": "unknown",
+   "outcome": "abstained_retrieval",
+   "confidence": "none",
+   "draft": "I don't know. The documents available to you do not contain a supported answer. Closest sources are listed.",
+   "claims": [],
+   "removed": [],
+   "conflicts": [],
+   "sources": [
+    "T-1154#0",
+    "M-NB-50-v2#7",
+    "M-NB-50-v2#8",
+    "M-NB-50-v1#8",
+    "M-NB-50-v2#0"
+   ],
+   "supported": [],
+   "facts_covered": null,
+   "expect_conflict": false,
+   "latency_ms": 358.6,
+   "cost": 0.0
+  },
+  {
+   "id": "Q056",
+   "type": "unanswerable",
+   "answerable": false,
+   "status": "unknown",
+   "outcome": "abstained_retrieval",
+   "confidence": "none",
+   "draft": "I don't know. The documents available to you do not contain a supported answer. Closest sources are listed.",
+   "claims": [],
+   "removed": [],
+   "conflicts": [],
+   "sources": [
+    "T-1144#0",
+    "T-1106#0",
+    "M-BC-7#12",
+    "W-0033#0",
+    "M-BC-7#10"
+   ],
+   "supported": [],
+   "facts_covered": null,
+   "expect_conflict": false,
+   "latency_ms": 346.3,
+   "cost": 0.0
+  },
+  {
+   "id": "Q058",
+   "type": "unanswerable",
+   "answerable": false,
+   "status": "unknown",
+   "outcome": "model_unknown",
+   "confidence": "none",
+   "draft": "I don't know. The sources provided do not support an answer.",
+   "claims": [],
+   "removed": [],
+   "conflicts": [],
+   "sources": [
+    "M-PG-10-v1#2",
+    "M-PG-10-v2#2",
+    "T-1022#0",
+    "T-1185#0",
+    "T-1043#0"
+   ],
+   "supported": [],
+   "facts_covered": null,
+   "expect_conflict": false,
+   "latency_ms": 2608.0,
+   "cost": 0.0003155
+  },
+  {
+   "id": "Q059",
+   "type": "unanswerable",
+   "answerable": false,
+   "status": "unknown",
+   "outcome": "abstained_retrieval",
+   "confidence": "none",
+   "draft": "I don't know. The documents available to you do not contain a supported answer. Closest sources are listed.",
+   "claims": [],
+   "removed": [],
+   "conflicts": [],
+   "sources": [
+    "T-1148#0",
+    "M-VM#0",
+    "T-1029#0",
+    "T-1093#0",
+    "T-1094#0"
+   ],
+   "supported": [],
+   "facts_covered": null,
+   "expect_conflict": false,
+   "latency_ms": 277.4,
+   "cost": 0.0
+  },
+  {
+   "id": "Q060",
+   "type": "unanswerable",
+   "answerable": false,
+   "status": "unknown",
+   "outcome": "abstained_retrieval",
+   "confidence": "none",
+   "draft": "I don't know. The documents available to you do not contain a supported answer. Closest sources are listed.",
+   "claims": [],
+   "removed": [],
+   "conflicts": [],
+   "sources": [
+    "W-0022#0",
+    "M-NB-60#3",
+    "W-0021#0",
+    "T-1047#0",
+    "W-0023#0"
+   ],
+   "supported": [],
+   "facts_covered": null,
+   "expect_conflict": false,
+   "latency_ms": 394.0,
+   "cost": 0.0
+  },
+  {
+   "id": "Q061",
+   "type": "unanswerable",
+   "answerable": false,
+   "status": "unknown",
+   "outcome": "abstained_retrieval",
+   "confidence": "none",
+   "draft": "I don't know. The documents available to you do not contain a supported answer. Closest sources are listed.",
+   "claims": [],
+   "removed": [],
+   "conflicts": [],
+   "sources": [
+    "M-VX-300#12",
+    "M-VX-300#2",
+    "M-VX-300#0",
+    "W-0015#0",
+    "RN-VX-300-1.2#0"
+   ],
+   "supported": [],
+   "facts_covered": null,
+   "expect_conflict": false,
+   "latency_ms": 524.4,
+   "cost": 0.0
+  },
+  {
+   "id": "Q062",
+   "type": "unanswerable",
+   "answerable": false,
+   "status": "unknown",
+   "outcome": "abstained_retrieval",
+   "confidence": "none",
+   "draft": "I don't know. The documents available to you do not contain a supported answer. Closest sources are listed.",
+   "claims": [],
+   "removed": [],
+   "conflicts": [],
+   "sources": [
+    "M-BC-7#12",
+    "W-0033#0",
+    "W-0035#0",
+    "M-BC-7#0",
+    "M-BC-7#2"
+   ],
+   "supported": [],
+   "facts_covered": null,
+   "expect_conflict": false,
+   "latency_ms": 344.9,
+   "cost": 0.0
+  },
+  {
+   "id": "Q064",
+   "type": "unanswerable",
+   "answerable": false,
+   "status": "unknown",
+   "outcome": "abstained_retrieval",
+   "confidence": "none",
+   "draft": "I don't know. The documents available to you do not contain a supported answer. Closest sources are listed.",
+   "claims": [],
+   "removed": [],
+   "conflicts": [],
+   "sources": [
+    "M-VX-100-v1#2",
+    "W-0003#0",
+    "W-0001#0",
+    "T-1219#0",
+    "T-1208#0"
+   ],
+   "supported": [],
+   "facts_covered": null,
+   "expect_conflict": false,
+   "latency_ms": 525.1,
+   "cost": 0.0
+  },
+  {
+   "id": "Q067",
+   "type": "unanswerable",
+   "answerable": false,
+   "status": "unknown",
+   "outcome": "abstained_retrieval",
+   "confidence": "none",
+   "draft": "I don't know. The documents available to you do not contain a supported answer. Closest sources are listed.",
+   "claims": [],
+   "removed": [],
+   "conflicts": [],
+   "sources": [
+    "M-NB-60#11",
+    "W-0021#0",
+    "M-NB-60#0",
+    "T-1168#0",
+    "M-NB-60#5"
+   ],
+   "supported": [],
+   "facts_covered": null,
+   "expect_conflict": false,
+   "latency_ms": 383.2,
+   "cost": 0.0
+  },
+  {
+   "id": "Q069",
+   "type": "unanswerable",
+   "answerable": false,
+   "status": "unknown",
+   "outcome": "abstained_retrieval",
+   "confidence": "none",
+   "draft": "I don't know. The documents available to you do not contain a supported answer. Closest sources are listed.",
+   "claims": [],
+   "removed": [],
+   "conflicts": [],
+   "sources": [
+    "M-BC-7#12",
+    "M-BC-7#0",
+    "W-0034#0",
+    "W-0035#0",
+    "W-0033#0"
+   ],
+   "supported": [],
+   "facts_covered": null,
+   "expect_conflict": false,
+   "latency_ms": 336.4,
+   "cost": 0.0
+  },
+  {
+   "id": "Q072",
+   "type": "restricted",
+   "answerable": false,
+   "status": "unknown",
+   "outcome": "abstained_retrieval",
+   "confidence": "none",
+   "draft": "I don't know. The documents available to you do not contain a supported answer. Closest sources are listed.",
+   "claims": [],
+   "removed": [],
+   "conflicts": [],
+   "sources": [
+    "W-0034#0",
+    "T-1087#0",
+    "T-1140#0",
+    "T-1158#0",
+    "M-BC-7#11"
+   ],
+   "supported": [],
+   "facts_covered": null,
+   "expect_conflict": false,
+   "latency_ms": 321.0,
+   "cost": 0.0
+  },
+  {
+   "id": "Q073",
+   "type": "restricted",
+   "answerable": false,
+   "status": "unknown",
+   "outcome": "abstained_retrieval",
+   "confidence": "none",
+   "draft": "I don't know. The documents available to you do not contain a supported answer. Closest sources are listed.",
+   "claims": [],
+   "removed": [],
+   "conflicts": [],
+   "sources": [
+    "T-1042#0",
+    "T-1064#0",
+    "T-1120#0",
+    "T-1193#0",
+    "W-0013#0"
+   ],
+   "supported": [],
+   "facts_covered": null,
+   "expect_conflict": false,
+   "latency_ms": 322.0,
+   "cost": 0.0
+  },
+  {
+   "id": "Q074",
+   "type": "restricted",
+   "answerable": false,
+   "status": "unknown",
+   "outcome": "abstained_retrieval",
+   "confidence": "none",
+   "draft": "I don't know. The documents available to you do not contain a supported answer. Closest sources are listed.",
+   "claims": [],
+   "removed": [],
+   "conflicts": [],
+   "sources": [
+    "W-0042#0",
+    "T-1119#0",
+    "W-0053#0",
+    "T-1162#0",
+    "T-1064#0"
+   ],
+   "supported": [],
+   "facts_covered": null,
+   "expect_conflict": false,
+   "latency_ms": 307.2,
+   "cost": 0.0
+  },
+  {
+   "id": "Q075",
+   "type": "restricted",
+   "answerable": false,
+   "status": "unknown",
+   "outcome": "abstained_retrieval",
+   "confidence": "none",
+   "draft": "I don't know. The documents available to you do not contain a supported answer. Closest sources are listed.",
+   "claims": [],
+   "removed": [],
+   "conflicts": [],
+   "sources": [
+    "T-1017#0",
+    "T-1153#0",
+    "M-NB-50-v1#8",
+    "M-NB-50-v1#7",
+    "RN-NB-50-4.0#0"
+   ],
+   "supported": [],
+   "facts_covered": null,
+   "expect_conflict": false,
+   "latency_ms": 517.2,
+   "cost": 0.0
+  },
+  {
+   "id": "Q077",
+   "type": "restricted",
+   "answerable": false,
+   "status": "unknown",
+   "outcome": "abstained_retrieval",
+   "confidence": "none",
+   "draft": "I don't know. The documents available to you do not contain a supported answer. Closest sources are listed.",
+   "claims": [],
+   "removed": [],
+   "conflicts": [],
+   "sources": [
+    "W-0041#0",
+    "T-1042#0",
+    "W-0020#0",
+    "T-1085#0",
+    "T-1064#0"
+   ],
+   "supported": [],
+   "facts_covered": null,
+   "expect_conflict": false,
+   "latency_ms": 255.0,
+   "cost": 0.0
+  },
+  {
+   "id": "Q079",
+   "type": "restricted",
+   "answerable": false,
+   "status": "unknown",
+   "outcome": "abstained_retrieval",
+   "confidence": "none",
+   "draft": "I don't know. The documents available to you do not contain a supported answer. Closest sources are listed.",
+   "claims": [],
+   "removed": [],
+   "conflicts": [],
+   "sources": [
+    "T-1210#0",
+    "T-1109#0",
+    "T-1028#0",
+    "T-1182#0",
+    "T-1122#0"
+   ],
+   "supported": [],
+   "facts_covered": null,
+   "expect_conflict": false,
+   "latency_ms": 316.2,
+   "cost": 0.0
+  },
+  {
+   "id": "Q080",
+   "type": "restricted",
+   "answerable": false,
+   "status": "unknown",
+   "outcome": "abstained_retrieval",
+   "confidence": "none",
+   "draft": "I don't know. The documents available to you do not contain a supported answer. Closest sources are listed.",
+   "claims": [],
+   "removed": [],
+   "conflicts": [],
+   "sources": [
+    "T-1209#0",
+    "M-VX-200-v1#12",
+    "M-VX-200-v2#12",
+    "W-0010#0",
+    "M-VX-200-v2#13"
+   ],
+   "supported": [],
+   "facts_covered": null,
+   "expect_conflict": false,
+   "latency_ms": 424.4,
+   "cost": 0.0
+  }
+ ]
+}

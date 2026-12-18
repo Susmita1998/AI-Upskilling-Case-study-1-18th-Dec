@@ -1,0 +1,23 @@
+{
+ "rerank": {
+  "type": "rerank",
+  "value": 3.298,
+  "hi": 7.947,
+  "dev_unnecessary": "5/32",
+  "dev_missed": "1/18"
+ },
+ "fused": {
+  "type": "fused",
+  "value": 0.731,
+  "hi": 1.0,
+  "dev_unnecessary": "3/32",
+  "dev_missed": "1/18"
+ },
+ "bm25": {
+  "type": "bm25",
+  "value": 23.219,
+  "hi": 33.743,
+  "dev_unnecessary": "13/32",
+  "dev_missed": "1/18"
+ }
+}

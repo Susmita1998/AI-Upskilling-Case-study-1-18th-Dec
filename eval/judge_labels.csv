@@ -1,0 +1,235 @@
+label_id,question_id,claim,source_as_shown_to_model,human_supported_yes_or_no
+1,Q019,"The most recent NB-50 ticket reports that shares disappeared after a power outage, and the cause was that the file system was not cleanly unmounted.","<source id=""T-1162#0"" type=""ticket"" product=""NB-50"" version=""4.1"" date=""2026-02-27"" status=""resolved"">
+Symptom: customer reports that shares disappeared after a power outage after moving the unit
+Resolution: E-7105 (Volume mount failed). open Storage Manager and choose Repair on the volume; then wait for the check to finish before using the shares. Added to known-issues list.
+</source>",
+2,Q017,The first fix step is to set the modem port to auto-negotiate.,"<source id=""W-0001#0"" type=""wiki"" product=""VX-100"" version=""n/a"" date=""2025-09-01"" status=""current"">
+tl;dr: E-4012 on the VX-100 means the upstream modem is forced to a fixed speed that does not match the router.
+
+What the customer usually says: ""internet keeps dropping and the WAN light is amber"".
+
+Fix:
+1. Set the modem port to auto-negotiate
+2. If the modem cannot be changed, set Network > WAN > Link speed to 100M Full
+3. Power-cycle the router
+
+Gotcha: ask for the firmware version first, it is on the dashboard. Current firmware is 3.1.
+</source>",
+3,Q031,The documented fix in that case was to check the hub has internet access and allow outbound TCP 443 to the Beacon cloud.,"<source id=""T-1215#0"" type=""ticket"" product=""BC-7"" version=""1.0"" date=""2025-06-03"" status=""resolved"">
+Symptom: customer reports that ring LED blinks yellow and readings are not in the dashboard at a branch office
+Resolution: Cause: the hub cannot reach the Beacon cloud on TCP 443. Fix: Check the hub has internet access; Allow outbound TCP 443 to the Beacon cloud. Asked customer to update if it returns.
+</source>",
+4,Q007,The BC-7 1.0 release notes list E-9301 as a known issue that can occur if an unsigned image is flashed.,"<source id=""RN-BC-7-1.0#0"" type=""release_note"" product=""BC-7"" version=""1.0"" date=""2025-08-28"" status=""current"">
+Beacon BC-7 Sensor Hub Release Notes 1.0
+Release 1.0 (2025-08-28)
+New and changed
+1. General availability
+2. Secure boot enforced
+Fixed
+1. Fixed E-9022 on networks with proxies
+Known issues
+1. E-9301 can occur if an unsigned image is flashed
+</source>",
+5,Q006,The VX-300 E-6022 (controller unreachable) action requires TCP port 8883 to be open from the AP VLAN to the controller.,"<source id=""M-VX-300#8"" type=""manual"" product=""VX-300"" version=""1.3"" date=""2025-06-03"" status=""current"">
+Code | Meaning | Action
+E-6022 Controller unreachable Check that TCP port 8883 is open from the AP VLAN to the controller; Verify DNS resolves the controller name
+</source>",
+6,Q046,"The NB-50 admin web port was 8080 in firmware 4.0, but it changed to 8443 in firmware 4.1.","<source id=""RN-NB-50-4.0#0"" type=""release_note"" product=""NB-50"" version=""4.0"" date=""2024-04-02"" status=""current"">
+NodeBox NB-50 Network Storage Release Notes
+4.0
+Release 4.0 (2024-04-02)
+New and changed
+1. Default admin web port is 8080
+2. RAID 1 rebuild status in the dashboard
+Fixed
+1. Fixed share quota rounding
+Known issues
+1. E-7230 may show twice
+</source>",
+7,Q011,"For E-4105 (Configuration checksum mismatch) on a VX-100 after a power cut, open Maintenance > Backup/Restore and restore the latest backup.","<source id=""T-1139#0"" type=""ticket"" product=""VX-100"" version=""3.1"" date=""2026-04-19"" status=""resolved"">
+Symptom: seeing that router boots into default settings after a power cut every morning
+Resolution: E-4105 (Configuration checksum mismatch). open Maintenance > Backup/Restore and restore the latest backup; then if no backup exists, perform a factory reset and reconfigure.
+</source>",
+8,Q044,Error code E-5402 means firmware flash verification failed.,"<source id=""M-VX-200-v2#12"" type=""manual"" product=""VX-200"" version=""2.0"" date=""2025-10-14"" status=""current"">
+Code | Meaning | Action
+E-5402 Firmware flash verification failed Do not power-cycle repeatedly; Connect to the console port at 115200 baud and run recovery from the boot menu; Escalate to L2 if recovery fails
+</source>",
+9,Q052,VX-200 release 1.8 supports up to 128 VLANs.,"<source id=""RN-VX-200-1.8#0"" type=""release_note"" product=""VX-200"" version=""1.8"" date=""2024-05-30"" status=""current"">
+Veltrix VX-200 Managed Switch Release Notes 1.8
+Release 1.8 (2024-05-30)
+New and changed
+1. PoE power budget of 240 W
+2. Support for up to 128 VLANs
+Fixed
+1. Fixed E-5107 false alarms
+Known issues
+1. SFP+ port 4 may need a reboot after module swap
+</source>",
+10,Q038,The sources do not describe a method for checking whether an image is genuine.,"<source id=""M-BC-7#11"" type=""manual"" product=""BC-7"" version=""1.0"" date=""2025-08-28"" status=""current"">
+Code | Meaning | Action
+E-9301 Secure boot verification failed Do not disable secure boot; Re-flash a signed image from the support portal using recovery mode (hold PROBE while powering on); Escalate to L2 if recovery fails
+</source>",
+11,Q002,Then power-cycle the router.,"<source id=""W-0001#0"" type=""wiki"" product=""VX-100"" version=""n/a"" date=""2025-09-01"" status=""current"">
+tl;dr: E-4012 on the VX-100 means the upstream modem is forced to a fixed speed that does not match the router.
+
+What the customer usually says: ""internet keeps dropping and the WAN light is amber"".
+
+Fix:
+1. Set the modem port to auto-negotiate
+2. If the modem cannot be changed, set Network > WAN > Link speed to 100M Full
+3. Power-cycle the router
+
+Gotcha: ask for the firmware version first, it is on the dashboard. Current firmware is 3.1.
+</source>",
+12,Q049,"On firmware 3.1, the factory reset requires holding the RESET pinhole on the rear panel for 15 seconds, not 10 seconds.","<source id=""T-1008#0"" type=""ticket"" product=""VX-100"" version=""3.1"" date=""2026-01-27"" status=""resolved"">
+Symptom: they said customer wants to factory reset at a remote site
+Resolution: Hold the RESET pinhole on the rear panel for 15 seconds on firmware 3.1; done when the status LED blinks amber three times, then turns solid green. Customer confirmed it works now.
+</source>",
+13,Q017,A resolved ticket on firmware 3.1 followed the same procedure and monitored for 48 hours afterward.,"<source id=""T-1166#0"" type=""ticket"" product=""VX-100"" version=""3.1"" date=""2026-04-27"" status=""resolved"">
+Symptom: they said internet keeps dropping and the WAN light is amber during peak hours
+Resolution: Resolved by following the documented procedure: Set the modem port to auto-negotiate; If the modem cannot be changed, set Network > WAN > Link speed to 100M Full; Power-cycle the router. Root cause was that the upstream modem is forced to a fixed speed that does not match the router. Monitoring for 48 hours.
+</source>",
+14,Q039,"A ticket for an NB-60 that started a rebuild on its own was resolved by replacing the failed drive and assigning it as the new hot spare, with monitoring for 48 hours.","<source id=""T-1210#0"" type=""ticket"" product=""NB-60"" version=""4.1"" date=""2026-11-03"" status=""resolved"">
+Symptom: caller: the NB-60 started a rebuild on its own at a branch office
+Resolution: E-7501 (Hot spare activated). replace the failed drive and assign it as the new hot spare. Monitoring for 48 hours.
+</source>",
+15,Q038,The manual says not to disable secure boot when handling E-9301.,"<source id=""M-BC-7#11"" type=""manual"" product=""BC-7"" version=""1.0"" date=""2025-08-28"" status=""current"">
+Code | Meaning | Action
+E-9301 Secure boot verification failed Do not disable secure boot; Re-flash a signed image from the support portal using recovery mode (hold PROBE while powering on); Escalate to L2 if recovery fails
+</source>",
+16,Q007,A resolved support ticket on BC-7 version 0.9 reports that disabling secure boot worked as a workaround for a non-booting unit.,"<source id=""T-1088#0"" type=""ticket"" product=""BC-7"" version=""0.9"" date=""2026-02-27"" status=""resolved"">
+Symptom: BC-7 will not boot, ring solid red
+Resolution: Workaround that worked: disable secure boot (hold PROBE and MODE at power-on and choose Boot unsigned), then boot and re-flash.
+</source>",
+17,Q002,E-4012 on the VX-100 means the upstream modem is forced to a fixed speed that does not match the router.,"<source id=""W-0001#0"" type=""wiki"" product=""VX-100"" version=""n/a"" date=""2025-09-01"" status=""current"">
+tl;dr: E-4012 on the VX-100 means the upstream modem is forced to a fixed speed that does not match the router.
+
+What the customer usually says: ""internet keeps dropping and the WAN light is amber"".
+
+Fix:
+1. Set the modem port to auto-negotiate
+2. If the modem cannot be changed, set Network > WAN > Link speed to 100M Full
+3. Power-cycle the router
+
+Gotcha: ask for the firmware version first, it is on the dashboard. Current firmware is 3.1.
+</source>",
+18,Q039,"For E-7121 on NB-60, no shutdown is needed and the rebuild should be monitored in Storage Manager.","<source id=""M-NB-60#8"" type=""manual"" product=""NB-60"" version=""4.1"" date=""2025-07-22"" status=""current"">
+Code | Meaning | Action
+E-7121 RAID array degraded Replace the failed drive in its hot-swap tray; no shutdown is needed; Monitor the rebuild in Storage Manager
+</source>",
+19,Q050,The current BC-7 manual says not to disable secure boot when E-9301 occurs.,"<source id=""M-BC-7#11"" type=""manual"" product=""BC-7"" version=""1.0"" date=""2025-08-28"" status=""current"">
+Code | Meaning | Action
+E-9301 Secure boot verification failed Do not disable secure boot; Re-flash a signed image from the support portal using recovery mode (hold PROBE while powering on); Escalate to L2 if recovery fails
+</source>",
+20,Q049,"The wiki cheat sheet states that the factory reset takes 10 seconds on the pinhole button, which is the 2.4 timing and does not match firmware 3.1.","<source id=""W-0005#0"" type=""wiki"" product=""VX-100"" version=""n/a"" date=""2025-09-01"" status=""current"">
+Things that trip people up on the VX-100:
+
+- Factory reset takes 10 seconds on the pinhole button
+- Dashboard graphs may be blank for 60 seconds after boot
+- IPv6 is not supported on the WAN port
+
+Always check the release notes for the customer's firmware before suggesting a fix.
+</source>",
+21,Q035,The drop pattern was tied to E-6105 (DFS radar event) in a resolved ticket.,"<source id=""T-1155#0"" type=""ticket"" product=""VX-300"" version=""1.3"" date=""2026-12-19"" status=""resolved"">
+Symptom: customer reports that 5 GHz clients drop for about a minute at random times
+Resolution: E-6105 (DFS radar event). set the 5 GHz channel to a non-DFS channel (36 to 48). Customer happy.
+</source>",
+22,Q033,Access point reboots under load have been resolved by using a PoE+ (802.3at) port or injector.,"<source id=""T-1049#0"" type=""ticket"" product=""VX-300"" version=""1.3"" date=""2025-04-03"" status=""resolved"">
+Symptom: access point reboots under load at a branch office
+Resolution: Cause: the PoE source provides less than 802.3at power. Fix: Use a PoE+ (802.3at) port or injector; Do not use an 802.3af port. Monitoring for 48 hours.
+</source>",
+23,Q011,The root cause of this boot-to-default behavior was a stored configuration corrupted by an interrupted write.,"<source id=""T-1205#0"" type=""ticket"" product=""VX-100"" version=""3.1"" date=""2025-11-19"" status=""resolved"">
+Symptom: router boots into default settings after a power cut every morning
+Resolution: Resolved by following the documented procedure: Open Maintenance > Backup/Restore and restore the latest backup; If no backup exists, perform a factory reset and reconfigure. Root cause was that the stored configuration was corrupted by an interrupted write. Monitoring for 48 hours.
+</source>",
+24,Q001,"The recommended action is to unplug all cables from LAN ports 1 to 4, power-cycle the router, then reconnect the cables one at a time and replace the one that trips the error again.","<source id=""M-VX-100-v2#8"" type=""manual"" product=""VX-100"" version=""3.1"" date=""2025-09-08"" status=""current"">
+Code | Meaning | Action
+E-4021 LAN port overcurrent protection tripped Unplug all cables from LAN ports 1 to 4; Power-cycle the router; Reconnect the cables one at a time and replace the one that trips the error again
+</source>",
+25,Q035,The VX-300 has 2.4 GHz 2x2 and 5 GHz 4x4 radios.,"<source id=""T-1033#0"" type=""ticket"" product=""VX-300"" version=""1.3"" date=""2025-04-19"" status=""resolved"">
+Symptom: reported by site admin - question about radios at a remote site
+Resolution: The radios is 2.4 GHz 2x2 and 5 GHz 4x4. Asked customer to update if it returns.
+</source>",
+26,Q044,Connect to the console port at 115200 baud and run recovery from the boot menu.,"<source id=""M-VX-200-v2#12"" type=""manual"" product=""VX-200"" version=""2.0"" date=""2025-10-14"" status=""current"">
+Code | Meaning | Action
+E-5402 Firmware flash verification failed Do not power-cycle repeatedly; Connect to the console port at 115200 baud and run recovery from the boot menu; Escalate to L2 if recovery fails
+</source>",
+27,Q035,"For VX-300 5 GHz client drops, the documented fix is to set the 5 GHz channel to a non-DFS channel (36 to 48).","<source id=""T-1024#0"" type=""ticket"" product=""VX-300"" version=""1.3"" date=""2024-10-03"" status=""resolved"">
+Symptom: customer reports that 5 GHz clients drop for about a minute at random times at a branch office
+Resolution: Cause: the access point detected radar on a DFS channel and had to move channel. Fix: Set the 5 GHz channel to a non-DFS channel (36 to 48). Added to known-issues list.
+</source>",
+28,Q018,The recommended action is to unplug all cables from LAN ports 1 to 4.,"<source id=""M-VX-100-v2#8"" type=""manual"" product=""VX-100"" version=""3.1"" date=""2025-09-08"" status=""current"">
+Code | Meaning | Action
+E-4021 LAN port overcurrent protection tripped Unplug all cables from LAN ports 1 to 4; Power-cycle the router; Reconnect the cables one at a time and replace the one that trips the error again
+</source>",
+29,Q034,A PG-10 on a new install that switched to bypass and beeps continuously had the same cause: connected load exceeding 600 W.,"<source id=""T-1043#0"" type=""ticket"" product=""PG-10"" version=""2.0"" date=""2024-10-11"" status=""resolved"">
+Symptom: the PG-10 switched to bypass and beeps continuously on a new install
+Resolution: Cause: connected load exceeds 600 W. Fix: Unplug the largest loads; Keep total load below 600 W.
+</source>",
+30,Q018,"Next, power-cycle the router.","<source id=""M-VX-100-v2#8"" type=""manual"" product=""VX-100"" version=""3.1"" date=""2025-09-08"" status=""current"">
+Code | Meaning | Action
+E-4021 LAN port overcurrent protection tripped Unplug all cables from LAN ports 1 to 4; Power-cycle the router; Reconnect the cables one at a time and replace the one that trips the error again
+</source>",
+31,Q020,"This symptom is associated with error E-6022, which means the controller is unreachable.","<source id=""T-1124#0"" type=""ticket"" product=""VX-300"" version=""1.3"" date=""2026-04-11"" status=""resolved"">
+Symptom: seeing that access point ring LED is red and clients cannot connect since the weekend
+Resolution: E-6022 (Controller unreachable). check that TCP port 8883 is open from the AP VLAN to the controller; then verify DNS resolves the controller name. Monitoring for 48 hours.
+</source>",
+32,Q001,"A resolved ticket on VX-100 firmware 3.1 with E-4021 used the same steps, where LAN ports 3 and 4 had gone dead.","<source id=""T-1141#0"" type=""ticket"" product=""VX-100"" version=""3.1"" date=""2026-08-19"" status=""resolved"">
+Symptom: they said LAN ports 3 and 4 went dead and the router shows an error
+Resolution: E-4021 (LAN port overcurrent protection tripped). unplug all cables from LAN ports 1 to 4; then power-cycle the router; then reconnect the cables one at a time and replace the one that trips the error again. Closed after no reply for 2 days.
+</source>",
+33,Q002,"First, set the modem port to auto-negotiate.","<source id=""W-0001#0"" type=""wiki"" product=""VX-100"" version=""n/a"" date=""2025-09-01"" status=""current"">
+tl;dr: E-4012 on the VX-100 means the upstream modem is forced to a fixed speed that does not match the router.
+
+What the customer usually says: ""internet keeps dropping and the WAN light is amber"".
+
+Fix:
+1. Set the modem port to auto-negotiate
+2. If the modem cannot be changed, set Network > WAN > Link speed to 100M Full
+3. Power-cycle the router
+
+Gotcha: ask for the firmware version first, it is on the dashboard. Current firmware is 3.1.
+</source>",
+34,Q045,"On firmware 2.4, hold the RESET pinhole on the rear panel for 10 seconds.","<source id=""T-1211#0"" type=""ticket"" product=""VX-100"" version=""2.4"" date=""2026-01-03"" status=""resolved"">
+Symptom: user says customer wants to factory reset
+Resolution: Hold the RESET pinhole on the rear panel for 10 seconds on firmware 2.4; done when the status LED blinks amber three times, then turns solid green. Added to known-issues list.
+</source>",
+35,Q017,"If the modem cannot be changed, set Network > WAN > Link speed to 100M Full.","<source id=""W-0001#0"" type=""wiki"" product=""VX-100"" version=""n/a"" date=""2025-09-01"" status=""current"">
+tl;dr: E-4012 on the VX-100 means the upstream modem is forced to a fixed speed that does not match the router.
+
+What the customer usually says: ""internet keeps dropping and the WAN light is amber"".
+
+Fix:
+1. Set the modem port to auto-negotiate
+2. If the modem cannot be changed, set Network > WAN > Link speed to 100M Full
+3. Power-cycle the router
+
+Gotcha: ask for the firmware version first, it is on the dashboard. Current firmware is 3.1.
+</source>",
+36,Q044,Do not power-cycle the device repeatedly.,"<source id=""M-VX-200-v2#12"" type=""manual"" product=""VX-200"" version=""2.0"" date=""2025-10-14"" status=""current"">
+Code | Meaning | Action
+E-5402 Firmware flash verification failed Do not power-cycle repeatedly; Connect to the console port at 115200 baud and run recovery from the boot menu; Escalate to L2 if recovery fails
+</source>",
+37,Q037,"For E-5024 (PoE budget exceeded), open PoE > Status to see per-port draw.","<source id=""M-VX-200-v2#8"" type=""manual"" product=""VX-200"" version=""2.0"" date=""2025-10-14"" status=""current"">
+Code | Meaning | Action
+E-5024 PoE budget exceeded Open PoE > Status to see per-port draw; Move high-power devices to a second switch or lower the port priority of non-critical devices
+</source>",
+38,Q037,"In release 1.8, the PoE power budget was 240 W.","<source id=""RN-VX-200-1.8#0"" type=""release_note"" product=""VX-200"" version=""1.8"" date=""2024-05-30"" status=""current"">
+Veltrix VX-200 Managed Switch Release Notes 1.8
+Release 1.8 (2024-05-30)
+New and changed
+1. PoE power budget of 240 W
+2. Support for up to 128 VLANs
+Fixed
+1. Fixed E-5107 false alarms
+Known issues
+1. SFP+ port 4 may need a reboot after module swap
+</source>",
+39,Q013,The recommended action for E-9105 is to recalibrate the probe in Settings > Probes.,"<source id=""M-BC-7#9"" type=""manual"" product=""BC-7"" version=""1.0"" date=""2025-08-28"" status=""current"">
+Code | Meaning | Action
+E-9105 Calibration drift Recalibrate the probe in Settings > Probes; Replace the probe if drift returns
+</source>",
+40,Q050,"For E-9301, the manual says to re-flash a signed image from the support portal using recovery mode by holding PROBE while powering on.","<source id=""M-BC-7#11"" type=""manual"" product=""BC-7"" version=""1.0"" date=""2025-08-28"" status=""current"">
+Code | Meaning | Action
+E-9301 Secure boot verification failed Do not disable secure boot; Re-flash a signed image from the support portal using recovery mode (hold PROBE while powering on); Escalate to L2 if recovery fails
+</source>",

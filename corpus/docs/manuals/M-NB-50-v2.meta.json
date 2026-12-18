@@ -1,0 +1,13 @@
+{
+ "doc_id": "M-NB-50-v2",
+ "type": "manual",
+ "title": "NodeBox NB-50 Network Storage User Manual (firmware 4.1)",
+ "product": "NB-50",
+ "sku": "NB-50",
+ "version": "4.1",
+ "date": "2025-07-22",
+ "supersedes": "M-NB-50-v1",
+ "access": "public",
+ "status": "current",
+ "file": "manuals/M-NB-50-v2.pdf"
+}

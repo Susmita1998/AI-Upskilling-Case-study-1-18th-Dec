@@ -1,0 +1,3 @@
+Chosen from the DEV split because v1's top source is not relevant and v2's is (selection by retrieval only, before looking at answers).
+Candidates: ['Q001', 'Q013', 'Q044']
+Chosen: Q001: VX-100 showing E-4021, what does that one mean?

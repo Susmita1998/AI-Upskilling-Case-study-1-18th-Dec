@@ -1,0 +1,13 @@
+{
+ "doc_id": "RN-VM-5.2",
+ "type": "release_note",
+ "title": "Veltrix Manager (software) Release Notes 5.2",
+ "product": "VM",
+ "sku": "VM",
+ "version": "5.2",
+ "date": "2026-03-10",
+ "supersedes": "",
+ "access": "public",
+ "status": "current",
+ "file": "release_notes/RN-VM-5.2.pdf"
+}

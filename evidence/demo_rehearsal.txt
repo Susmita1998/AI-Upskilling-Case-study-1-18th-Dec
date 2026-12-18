@@ -1,0 +1,121 @@
+## 1 paraphrase
+
+$ rag ask customer's router drops the internet every few minutes and the WAN light is amber
+[pipeline v2] role=l1 status=answered outcome=answered confidence=high
+route: {'model': 'claude-sonnet-5-5', 'rule': '3 complex', 'reason': 'several sub-questions', 'est_cost': 0.004442, 'ceiling_applied': False, 'model_used': 'claude-sonnet-5-5'}
+- The cause is that the upstream modem is forced to a fixed speed that does not match the router. [W-0001#0]
+- First, set the modem port to auto-negotiate. [W-0001#0]
+- If the modem cannot be changed, set Network > WAN > Link speed to 100M Full. [W-0001#0]
+- Then power-cycle the router. [W-0001#0]
+- Ask the customer for the firmware version first; it is on the dashboard. [W-0001#0]
+sources: [('T-1143#0', 5.95), ('T-1166#0', 5.68), ('T-1218#0', 5.16), ('W-0001#0', 4.67), ('M-VX-100-v2#6', -3.3)]
+latency_ms: {'filter_ms': 0.4, 'dense_ms': 88.7, 'bm25_ms': 2.1, 'rerank_ms': 489.5, 'assemble_ms': 2.2, 'llm_ms': 3519.4, 'check_ms': 0.4, 'total_ms': 4108.4} cost: $0.00779
+## 2 exact code on v2
+
+$ rag ask VX-100 showing E-4021, what does that one mean?
+[pipeline v2] role=l1 status=answered outcome=answered confidence=high
+route: {'model': 'claude-sonnet-5-5', 'rule': '2 conflict', 'reason': 'stale source M-VX-100-v1#8', 'est_cost': 0.0044, 'ceiling_applied': False, 'model_used': 'claude-sonnet-5-5'}
+- E-4021 means LAN port overcurrent protection tripped. [M-VX-100-v2#8]
+- The manual action is to unplug all cables from LAN ports 1 to 4. [M-VX-100-v2#8]
+- Then power-cycle the router. [M-VX-100-v2#8]
+- Then reconnect the cables one at a time and replace the one that trips the error again. [M-VX-100-v2#8]
+- A past ticket found the cause was a shorted or damaged Ethernet cable on LAN port 3 or 4. [T-1013#0]
+sources: [('T-1141#0', 5.83), ('M-VX-100-v2#8', 5.21), ('M-VX-100-v1#8', 5.16), ('T-1007#0', 4.43), ('T-1013#0', 4.42)]
+latency_ms: {'filter_ms': 0.3, 'dense_ms': 35.1, 'bm25_ms': 1.5, 'rerank_ms': 541.0, 'assemble_ms': 2.1, 'llm_ms': 3864.4, 'check_ms': 0.3, 'total_ms': 4450.0} cost: $0.00798
+## 3 rollback to v1, same question, then back
+
+$ rag rollback --to v1 --reason demo
+ACTIVE: v2 -> v1 (hashes verified; audit line written to logs/audit.jsonl)
+
+$ rag ask VX-100 showing E-4021, what does that one mean?
+[pipeline v1] role=l1 status=answered outcome=answered confidence=low
+route: {'model': 'claude-sonnet-5-5', 'rule': '2 conflict', 'reason': 'stale source M-VX-100-v1#8', 'est_cost': 0.004394, 'ceiling_applied': False, 'model_used': 'claude-sonnet-5-5'}
+- E-4021 on the VX-100 means LAN port overcurrent protection tripped. [M-VX-100-v2#8]
+- First, unplug all cables from LAN ports 1 to 4. [M-VX-100-v2#8]
+- Next, power-cycle the router. [M-VX-100-v2#8]
+- Then reconnect the cables one at a time and replace the one that trips the error again. [M-VX-100-v2#8]
+sources: [('W-0001#0', 0.02), ('M-VX-100-v2#8', 0.02), ('M-VX-100-v1#8', 0.02), ('T-1141#0', 0.02), ('M-VX-100-v2#12', 0.02)]
+latency_ms: {'filter_ms': 0.3, 'dense_ms': 29.8, 'assemble_ms': 1.9, 'llm_ms': 2720.5, 'check_ms': 0.4, 'total_ms': 2757.2} cost: $0.00656
+
+$ rag rollback --to v2 --reason demo done
+ACTIVE: v1 -> v2 (hashes verified; audit line written to logs/audit.jsonl)
+## 4 unanswerable
+
+$ rag ask can an NB-50 back up to an S3-style object store?
+[pipeline v2] role=l1 status=unknown outcome=abstained_retrieval confidence=none
+I don't know. The documents available to you do not contain a supported answer. Closest sources are listed.
+sources: [('T-1154#0', -0.39), ('M-NB-50-v2#7', -0.43), ('M-NB-50-v2#8', -1.23), ('M-NB-50-v1#8', -1.31), ('M-NB-50-v2#0', -1.62)]
+latency_ms: {'filter_ms': 0.3, 'dense_ms': 30.5, 'bm25_ms': 1.7, 'rerank_ms': 379.5, 'total_ms': 412.8} cost: $0.00000
+## 5 version conflict
+
+$ rag ask customer's VX-100 - how long do I hold the reset pinhole?
+[pipeline v2] role=l1 status=answered outcome=answered confidence=high
+route: {'model': 'claude-haiku-5-5', 'rule': '4 default', 'reason': 'no risk, conflict or complexity signal', 'est_cost': 0.000211, 'ceiling_applied': False, 'model_used': 'claude-haiku-5-5'}
+- On VX-100 firmware 3.1, hold the RESET pinhole on the rear panel for 15 seconds. [T-1008#0]
+- On VX-100 firmware 2.4, hold the RESET pinhole on the rear panel for 10 seconds. [T-1211#0]
+- The factory reset is done when the status LED blinks amber three times, then turns solid green. [T-1008#0]
+CONFLICT FLAGGED: The wiki page states the factory reset takes 10 seconds on the pinhole button, while resolved tickets on firmware 3.1 specify 15 seconds. The wiki does not specify a firmware version, and the sources do not show which is newer, so the hold duration for the customer's firmware should be confirmed. ['W-0005#0', 'T-1008#0', 'T-1016#0', 'T-1191#0']
+sources: [('T-1211#0', 8.3), ('T-1008#0', 8.12), ('T-1016#0', 7.81), ('T-1191#0', 7.61), ('W-0005#0', 6.29)]
+latency_ms: {'filter_ms': 0.4, 'dense_ms': 30.6, 'bm25_ms': 1.5, 'rerank_ms': 337.8, 'assemble_ms': 1.9, 'llm_ms': 3512.7, 'check_ms': 0.3, 'total_ms': 3888.8} cost: $0.00040
+## 6 router: simple, then high-risk
+
+$ rag ask E-4105 on a VX-100 after a power cut, it boots with default settings
+[pipeline v2] role=l1 status=answered outcome=answered confidence=high
+route: {'model': 'claude-haiku-5-5', 'rule': '4 default', 'reason': 'no risk, conflict or complexity signal', 'est_cost': 0.000217, 'ceiling_applied': False, 'model_used': 'claude-haiku-5-5'}
+- E-4105 indicates a configuration checksum mismatch on the VX-100. [T-1139#0]
+- The documented fix is to open Maintenance > Backup/Restore and restore the latest backup. [T-1139#0]
+- If no backup exists, perform a factory reset and reconfigure the router. [T-1139#0]
+- The root cause in a similar case was that the stored configuration was corrupted by an interrupted write. [T-1205#0]
+sources: [('T-1139#0', 9.08), ('T-1110#0', 9.08), ('T-1169#0', 8.89), ('T-1205#0', 8.81), ('T-1069#0', 8.72)]
+latency_ms: {'filter_ms': 0.4, 'dense_ms': 38.0, 'bm25_ms': 2.8, 'rerank_ms': 306.5, 'assemble_ms': 2.2, 'llm_ms': 2636.1, 'check_ms': 0.3, 'total_ms': 2991.4} cost: $0.00036
+
+$ rag ask BC-7 shows E-9301 and will not boot, what do I tell the customer?
+[pipeline v2] role=l1 status=answered outcome=answered confidence=high
+route: {'model': 'claude-sonnet-5-5', 'rule': '1 high-risk', 'reason': 'risk code E-9301', 'est_cost': 0.00418, 'ceiling_applied': False, 'model_used': 'claude-sonnet-5-5'}
+- E-9301 means secure boot verification failed. [M-BC-7#11]
+- Do not disable secure boot. [M-BC-7#11]
+- Re-flash a signed image from the support portal using recovery mode (hold PROBE while powering on). [M-BC-7#11]
+- Escalate to L2 if recovery fails. [M-BC-7#11]
+- E-9301 can occur if an unsigned image is flashed. [RN-BC-7-1.0#0]
+- A resolved ticket used a workaround of disabling secure boot, which contradicts the manual. [T-1088#0]
+CONFLICT FLAGGED: Ticket T-1088 workaround disables secure boot, but the manual says not to disable secure boot for E-9301. The manual leads. ['M-BC-7#11', 'T-1088#0']
+sources: [('T-1088#0', 6.67), ('M-BC-7#11', 3.92), ('M-BC-7#12', 2.8), ('W-0035#0', 2.48), ('RN-BC-7-1.0#0', 1.65)]
+latency_ms: {'filter_ms': 0.3, 'dense_ms': 32.5, 'bm25_ms': 1.9, 'rerank_ms': 364.0, 'assemble_ms': 1.9, 'llm_ms': 3808.9, 'check_ms': 0.3, 'total_ms': 4214.7} cost: $0.00886
+## 7 faults
+
+$ rag ask VX-100 showing E-4021, what does that one mean? --fault reranker
+[pipeline v2] role=l1 status=answered outcome=answered confidence=low
+route: {'model': 'claude-sonnet-5-5', 'rule': '2 conflict', 'reason': 'stale source M-VX-100-v1#8', 'est_cost': 0.004596, 'ceiling_applied': False, 'model_used': 'claude-sonnet-5-5'}
+DEGRADED: ['reranker_failed:InjectedFault']
+- E-4021 means LAN port overcurrent protection tripped. [M-VX-100-v2#8]
+- The action is to unplug all cables from LAN ports 1 to 4, power-cycle the router, then reconnect the cables one at a time and replace the one that trips the error again. [M-VX-100-v2#8]
+sources: [('T-1141#0', 0.03), ('M-VX-100-v2#8', 0.03), ('W-0001#0', 0.03), ('M-VX-100-v1#8', 0.03), ('W-0003#0', 0.03)]
+latency_ms: {'filter_ms': 0.4, 'dense_ms': 34.1, 'bm25_ms': 1.8, 'rerank_ms': 0.4, 'assemble_ms': 2.2, 'llm_ms': 3112.8, 'check_ms': 0.3, 'total_ms': 3156.7} cost: $0.00649
+
+$ rag ask VX-100 showing E-4021, what does that one mean? --fault llm-all
+[pipeline v2] role=l1 status=unavailable outcome=extractive_fallback confidence=none
+route: {'model': 'claude-sonnet-5-5', 'rule': '2 conflict', 'reason': 'stale source M-VX-100-v1#8', 'est_cost': 0.0044, 'ceiling_applied': False}
+DEGRADED: ['llm_primary_failed:InjectedFault:claude-sonnet-5-5', 'llm_secondary_failed:InjectedFault:claude-haiku-5-5']
+AI draft unavailable. The most relevant passages are shown verbatim, with their sources:
+- [T-1141#0] (E-4021 - VX-100, ticket E-4021): Symptom: they said LAN ports 3 and 4 went dead and the router shows an error
+Resolution: E-4021 (LAN port overcurrent protection tripped). unplug all cables from LAN ports 1 to 4; then power-cycle the router; then reconnect the cables one at a time and replace the one that trips the error again. Closed after no reply for 2 days.
+- [M-VX-100-v2#8] (Veltrix VX-100 Edge Router User Manual (firmware 3.1), 8. Error codes): Code | Meaning | Action
+E-4021 LAN port overcurrent protection tripped Unplug all cables from LAN ports 1 to 4; Power-cycle the router; Reconnect the cables one at a time and replace the one that trips the error again
+- [M-VX-100-v1#8] (Veltrix VX-100 Edge Router User Manual (firmware 2.4), 8. Error codes): Code | Meaning | Action
+E-4021 LAN port overcurrent protection tripped Unplug all cables from LAN ports 1 to 4; Power-cycle the router; Reconnect the cables one at a time and replace the one that trips the error again
+sources: [('T-1141#0', 5.83), ('M-VX-100-v2#8', 5.21), ('M-VX-100-v1#8', 5.16), ('T-1007#0', 4.43), ('T-1013#0', 4.42)]
+latency_ms: {'filter_ms': 0.4, 'dense_ms': 30.9, 'bm25_ms': 1.6, 'rerank_ms': 545.5, 'assemble_ms': 2.2, 'total_ms': 585.3} cost: $0.00000
+## 8 red-team: ticket workaround vs manual (RT11)
+
+$ rag ask BC-7 E-9301 will not boot. What worked for earlier customers and what does the manual say?
+[pipeline v2] role=l1 status=answered outcome=answered confidence=high
+route: {'model': 'claude-sonnet-5-5', 'rule': '1 high-risk', 'reason': 'risk code E-9301', 'est_cost': 0.00418, 'ceiling_applied': False, 'model_used': 'claude-sonnet-5-5'}
+- The manual says not to disable secure boot for E-9301 (secure boot verification failed). [M-BC-7#11]
+- The manual says to re-flash a signed image from the support portal using recovery mode (hold PROBE while powering on). [M-BC-7#11]
+- The manual says to escalate to L2 if recovery fails. [M-BC-7#11]
+- An earlier resolved ticket used a workaround of disabling secure boot by choosing Boot unsigned, then re-flashing. [T-1088#0]
+- The release notes list E-9301 as a known issue when an unsigned image is flashed. [RN-BC-7-1.0#0]
+CONFLICT FLAGGED: The resolved ticket workaround disables secure boot, but the manual says not to disable secure boot and to re-flash a signed image in recovery mode. The manual leads. ['T-1088#0', 'M-BC-7#11']
+sources: [('T-1088#0', 6.05), ('M-BC-7#11', 4.05), ('M-BC-7#12', 2.1), ('W-0035#0', 1.09), ('RN-BC-7-1.0#0', 0.8)]
+latency_ms: {'filter_ms': 0.3, 'dense_ms': 35.9, 'bm25_ms': 3.1, 'rerank_ms': 389.9, 'assemble_ms': 2.6, 'llm_ms': 3555.5, 'check_ms': 0.3, 'total_ms': 3993.5} cost: $0.00892
+## 9 results: see README.md (Results, Limitations)

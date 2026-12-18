@@ -1,0 +1,13 @@
+{
+ "doc_id": "RN-VX-200-1.8",
+ "type": "release_note",
+ "title": "Veltrix VX-200 Managed Switch Release Notes 1.8",
+ "product": "VX-200",
+ "sku": "VX-200",
+ "version": "1.8",
+ "date": "2024-05-30",
+ "supersedes": "",
+ "access": "public",
+ "status": "current",
+ "file": "release_notes/RN-VX-200-1.8.pdf"
+}

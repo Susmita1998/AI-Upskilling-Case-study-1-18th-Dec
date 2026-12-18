@@ -1,0 +1,19 @@
+{
+ "version": "v2",
+ "frozen_at": "2026-12-18T13:29:38",
+ "files": {
+  "config.json": "99e329b5268b5b84bcedfa3415c0f1794df18610a5f4472994c31b92c80111c4",
+  "prompt.txt": "328c430df9acfc4d286f4c6b045a25fd8e698b243c7f6ff9a5ab94cb2ef799df",
+  "chunks.jsonl": "139246fca111e06328f3f64267fd5eca9f25e58792ad5b1274e1fc0f306430a8",
+  "embeddings.npy": "934c2420714e6fa13dcb50ea0f067e5d08e0932df466289c02302682d77309aa"
+ },
+ "models": {
+  "embed": {
+   "bge-small": {
+    "name": "BAAI/bge-small-en-v1.5",
+    "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+   }
+  },
+  "rerank": "cross-encoder/ms-marco-MiniLM-L-6-v2"
+ }
+}

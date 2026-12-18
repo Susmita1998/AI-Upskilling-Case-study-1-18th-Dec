@@ -1,0 +1,18 @@
+{
+ "version": "v1",
+ "frozen_at": "2026-12-12T06:05:26",
+ "files": {
+  "config.json": "b50b4b6b244df0c692b66391a61fa999d080583cd6df02f9d4964f0bda7978ce",
+  "prompt.txt": "7840fc8e4699cdf8317055708b1eca23b977197d00393322314da5240341d94a",
+  "chunks.jsonl": "139246fca111e06328f3f64267fd5eca9f25e58792ad5b1274e1fc0f306430a8",
+  "embeddings.npy": "934c2420714e6fa13dcb50ea0f067e5d08e0932df466289c02302682d77309aa"
+ },
+ "models": {
+  "embed": {
+   "bge-small": {
+    "name": "BAAI/bge-small-en-v1.5",
+    "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+   }
+  }
+ }
+}

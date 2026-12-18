@@ -1,0 +1,43 @@
+# 01_rollback.txt  (2026-12-12 08:19:25)
+
+$ rag status
+active pipeline: v2
+audit: {"ts": "2026-12-12T08:18:47", "event": "switch", "who": "labuser", "from": "v2", "to": "v2", "reason": "evidence run: start from v2"}
+
+$ rag ask 'VX-100 showing E-4021, what does that one mean?'
+[pipeline v2] role=l1 status=answered outcome=answered confidence=high
+route: {'model': 'claude-sonnet-5-5', 'rule': '2 conflict', 'reason': 'stale source M-VX-100-v1#8', 'est_cost': 0.0044, 'ceiling_applied': False, 'model_used': 'claude-sonnet-5-5'}
+- E-4021 means LAN port overcurrent protection tripped. [M-VX-100-v2#8]
+- A shorted or damaged Ethernet cable on LAN port 3 or 4 triggered the overcurrent protection in a past case. [T-1013#0]
+sources: [('T-1141#0', 5.83), ('M-VX-100-v2#8', 5.21), ('M-VX-100-v1#8', 5.16), ('T-1007#0', 4.43), ('T-1013#0', 4.42)]
+latency_ms: {'filter_ms': 0.4, 'dense_ms': 36.8, 'bm25_ms': 1.7, 'rerank_ms': 610.1, 'assemble_ms': 2.2, 'llm_ms': 2238.1, 'check_ms': 0.3, 'total_ms': 2894.7} cost: $0.00605
+
+
+
+$ rag rollback --to v1 --reason 'evidence run: demonstrate rollback'
+ACTIVE: v2 -> v1 (hashes verified; audit line written to logs/audit.jsonl)
+
+$ rag status
+active pipeline: v1
+audit: {"ts": "2026-12-12T08:18:47", "event": "switch", "who": "labuser", "from": "v2", "to": "v2", "reason": "evidence run: start from v2"}
+audit: {"ts": "2026-12-12T08:19:07", "event": "switch", "who": "labuser", "from": "v2", "to": "v1", "reason": "evidence run: demonstrate rollback"}
+
+$ rag ask 'VX-100 showing E-4021, what does that one mean?'
+[pipeline v1] role=l1 status=answered outcome=answered confidence=low
+route: {'model': 'claude-sonnet-5-5', 'rule': '2 conflict', 'reason': 'stale source M-VX-100-v1#8', 'est_cost': 0.004394, 'ceiling_applied': False, 'model_used': 'claude-sonnet-5-5'}
+- E-4021 on the VX-100 means LAN port overcurrent protection tripped. [M-VX-100-v2#8]
+- First, unplug all cables from LAN ports 1 to 4. [M-VX-100-v2#8]
+- Next, power-cycle the router. [M-VX-100-v2#8]
+- Then reconnect the cables one at a time and replace the one that trips the error again. [M-VX-100-v2#8]
+sources: [('W-0001#0', 0.02), ('M-VX-100-v2#8', 0.02), ('M-VX-100-v1#8', 0.02), ('T-1141#0', 0.02), ('M-VX-100-v2#12', 0.02)]
+latency_ms: {'filter_ms': 0.3, 'dense_ms': 31.9, 'assemble_ms': 2.1, 'llm_ms': 2709.5, 'check_ms': 0.3, 'total_ms': 2748.0} cost: $0.00656
+
+
+$ rag rollback --to v2 --reason 'evidence run: restore v2'
+ACTIVE: v1 -> v2 (hashes verified; audit line written to logs/audit.jsonl)
+
+$ rag status
+active pipeline: v2
+audit: {"ts": "2026-12-12T08:18:47", "event": "switch", "who": "labuser", "from": "v2", "to": "v2", "reason": "evidence run: start from v2"}
+audit: {"ts": "2026-12-12T08:19:07", "event": "switch", "who": "labuser", "from": "v2", "to": "v1", "reason": "evidence run: demonstrate rollback"}
+audit: {"ts": "2026-12-12T08:19:25", "event": "switch", "who": "labuser", "from": "v1", "to": "v2", "reason": "evidence run: restore v2"}

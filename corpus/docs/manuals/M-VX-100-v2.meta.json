@@ -1,0 +1,13 @@
+{
+ "doc_id": "M-VX-100-v2",
+ "type": "manual",
+ "title": "Veltrix VX-100 Edge Router User Manual (firmware 3.1)",
+ "product": "VX-100",
+ "sku": "VX-100",
+ "version": "3.1",
+ "date": "2025-09-08",
+ "supersedes": "M-VX-100-v1",
+ "access": "public",
+ "status": "current",
+ "file": "manuals/M-VX-100-v2.pdf"
+}
